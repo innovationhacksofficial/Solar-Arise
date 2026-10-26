@@ -4,26 +4,10 @@ import Container from '../components/layout/Container.jsx';
 import SectionHeading from '../components/ui/SectionHeading.jsx';
 
 const cards = [
-  {
-    icon: ShieldCheck,
-    title: 'Quality-Focused Solar Products',
-    desc: 'We source and supply solar panels, inverters, batteries, and associated components with a focus on quality and reliable long-term performance.',
-  },
-  {
-    icon: Sliders,
-    title: 'Customised Energy Solutions',
-    desc: 'Systems are designed around your property, available space, and electricity requirements — not a generic template.',
-  },
-  {
-    icon: GitMerge,
-    title: 'Professional Installation',
-    desc: 'Our team handles the entire installation process with attention to technical quality, safety, and proper commissioning.',
-  },
-  {
-    icon: HeartHandshake,
-    title: 'Consultation to Commissioning',
-    desc: 'From the first site inspection to final handover, we coordinate every step — providing guidance and support throughout.',
-  },
+  { icon: ShieldCheck, title: 'Quality-Focused Products',    desc: 'We source and supply solar panels and components with a focus on quality and long-term performance.' },
+  { icon: Sliders,     title: 'Tailored Energy Solutions',   desc: 'Systems are designed around your property, space, and electricity requirements — not a generic template.' },
+  { icon: GitMerge,    title: 'End-to-End Project Support',  desc: 'From the initial site inspection to installation, testing, and commissioning, we coordinate the entire process.' },
+  { icon: HeartHandshake, title: 'Customer-First Service',  desc: 'We take time to understand your needs and explain your options so you can make an informed decision.' },
 ];
 
 const fadeUp = {
@@ -48,11 +32,11 @@ export default function About() {
             <div className="relative rounded-3xl overflow-hidden aspect-[4/5] shadow-card-hover">
               <img
                 src="https://images.unsplash.com/photo-1624397640148-949b1732bb0a?w=800&q=80&auto=format&fit=crop"
-                alt="Solar engineer professionally inspecting a rooftop solar panel installation"
+                alt="Solar engineer inspecting rooftop solar panel installation"
                 className="w-full h-full object-cover"
                 loading="lazy"
               />
-              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-forest-900/25 via-transparent to-transparent" />
+              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-forest-900/20 via-transparent to-transparent" />
             </div>
 
             {/* Floating badge */}
@@ -67,19 +51,13 @@ export default function About() {
               <p className="font-heading font-bold text-2xl text-solar-500">100%</p>
               <p className="text-xs text-white/70 font-medium mt-0.5">Customer First</p>
             </motion.div>
-
-            {/* Decorative accent */}
-            <div
-              aria-hidden
-              className="absolute -top-4 -left-4 w-16 h-16 rounded-2xl bg-solar-500/20 border border-solar-300/30"
-            />
           </motion.div>
 
           {/* ── Text column ──────────────────────────────────────── */}
           <div className="order-1 lg:order-2">
             <SectionHeading
               eyebrow="About Us"
-              title="Your Reliable Partner in Solar Energy"
+              title="Your Trusted Partner in Sustainable Energy"
               align="left"
               className="mb-8"
             />
@@ -91,14 +69,14 @@ export default function About() {
               transition={{ duration: 0.55 }}
               className="text-text-secondary leading-relaxed mb-10 text-base lg:text-[1.05rem]"
             >
-              At SOLAR ARISE, we provide comprehensive solar energy products and installation
-              services tailored to residential, commercial, industrial, and agricultural
-              requirements. From site inspection and system design to professional installation,
-              testing, and commissioning, our approach focuses on practical solutions, customer
-              requirements, and dependable performance.
+              We provide complete solar energy solutions, from high-quality solar panel sales to
+              professional on-site installation. Our services include site inspection, customised
+              system design, installation, testing, and commissioning to ensure dependable
+              performance and efficient energy use. Our customer-first approach helps us deliver
+              solutions tailored to individual requirements.
             </motion.p>
 
-            {/* Feature cards */}
+            {/* Benefit cards */}
             <motion.div
               initial="hidden"
               whileInView="show"
