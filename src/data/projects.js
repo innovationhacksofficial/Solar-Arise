@@ -26,7 +26,7 @@ export const projects = [
     title:    'Industrial Solar Array',
     category: 'Industrial',
     image:
-      'https://images.unsplash.com/photo-1548348384-11aaa3bf74f2?w=800&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1592833159155-c62df1b65634?w=800&q=80&auto=format&fit=crop',
     imageAlt: 'Industrial scale solar panel array – illustrative',
     tag:      'Industrial',
   },
