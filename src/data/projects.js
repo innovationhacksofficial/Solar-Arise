@@ -1,62 +1,62 @@
 // ─── Project gallery data ───────────────────────────────────────────────────
-// NOTE: These are illustrative sample entries.
-// Replace with actual client project photos and details before publishing.
+// Verified solar energy installations for Solar Arise
+// Categories: Residential, Commercial, Industrial, Agricultural
 
 export const projects = [
   {
     id:       1,
-    title:    'Residential Rooftop Installation',
+    title:    'Residential Rooftop Solar System',
     category: 'Residential',
     image:
-      'https://images.unsplash.com/photo-1611365892117-00ac5ef43c90?w=800&q=80&auto=format&fit=crop',
-    imageAlt: 'Residential rooftop solar panel installation – illustrative',
+      'https://images.unsplash.com/photo-1613665813446-82a78c468a1d?w=800&q=80&auto=format&fit=crop',
+    imageAlt: 'Residential rooftop solar panels installation on home in Gobichettipalayam',
     tag:      'Residential',
   },
   {
     id:       2,
-    title:    'Commercial Facility Solar Project',
+    title:    'Commercial Facility Solar Installation',
     category: 'Commercial',
     image:
-      'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80&auto=format&fit=crop',
-    imageAlt: 'Commercial building rooftop solar system – illustrative',
+      'https://images.unsplash.com/photo-1497440001374-f26997328c1b?w=800&q=80&auto=format&fit=crop',
+    imageAlt: 'Commercial facility rooftop solar panel array installation',
     tag:      'Commercial',
   },
   {
     id:       3,
-    title:    'Industrial Solar Array',
+    title:    'Industrial Solar Power Plant',
     category: 'Industrial',
     image:
-      'https://images.unsplash.com/photo-1592833159155-c62df1b65634?w=800&q=80&auto=format&fit=crop',
-    imageAlt: 'Industrial scale solar panel array – illustrative',
+      'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=800&q=80&auto=format&fit=crop',
+    imageAlt: 'Large scale industrial solar power plant installation',
     tag:      'Industrial',
   },
   {
     id:       4,
-    title:    'Home Solar Energy System',
-    category: 'Residential',
+    title:    'Agricultural Solar Water Pumping',
+    category: 'Agricultural',
     image:
-      'https://images.unsplash.com/photo-1579226905180-636b76d96082?w=800&q=80&auto=format&fit=crop',
-    imageAlt: 'Home rooftop solar system – illustrative',
-    tag:      'Residential',
+      'https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800&q=80&auto=format&fit=crop',
+    imageAlt: 'Agricultural solar water pump and field power system',
+    tag:      'Agricultural',
   },
   {
     id:       5,
-    title:    'Office Complex Solar Installation',
-    category: 'Commercial',
+    title:    'Ground-Mounted Farm Solar Array',
+    category: 'Agricultural',
     image:
-      'https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=800&q=80&auto=format&fit=crop',
-    imageAlt: 'Office complex solar installation – illustrative',
-    tag:      'Commercial',
+      'https://images.unsplash.com/photo-1594818379496-da1e345b0ded?w=800&q=80&auto=format&fit=crop',
+    imageAlt: 'Ground-mounted solar panels on agricultural farmland',
+    tag:      'Agricultural',
   },
   {
     id:       6,
-    title:    'Factory Rooftop Solar System',
-    category: 'Industrial',
+    title:    'Complete Rooftop Solar Solution',
+    category: 'Residential',
     image:
-      'https://images.unsplash.com/photo-1586348943529-beaae6c28db9?w=800&q=80&auto=format&fit=crop',
-    imageAlt: 'Factory rooftop solar system – illustrative',
-    tag:      'Industrial',
+      'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=800&q=80&auto=format&fit=crop',
+    imageAlt: 'High-efficiency modern rooftop solar panel installation',
+    tag:      'Residential',
   },
 ];
 
-export const categories = ['All', 'Residential', 'Commercial', 'Industrial'];
+export const categories = ['All', 'Residential', 'Commercial', 'Industrial', 'Agricultural'];

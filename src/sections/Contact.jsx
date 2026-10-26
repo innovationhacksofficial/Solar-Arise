@@ -1,49 +1,40 @@
-import { useEffect, useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
-import { zodResolver } from '@hookform/resolvers/zod';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Phone, Mail, MapPin, Clock, CheckCircle2, AlertCircle, Loader2, MessageCircle } from 'lucide-react';
+import {
+  Phone, Mail, MapPin, Clock, CheckCircle2, AlertCircle, Loader2,
+  ExternalLink,
+} from 'lucide-react';
 import Container from '../components/layout/Container.jsx';
 import SectionHeading from '../components/ui/SectionHeading.jsx';
 import { business } from '../config/business.js';
-import { submitLead } from '../services/leadService.js';
+import { saveLead } from '../services/leadService.js';
 
-/* ── Validation schema ─────────────────────────────────────────────────── */
-const schema = z.object({
-  fullName:      z.string().min(2, 'Please enter your full name.'),
-  mobile:        z.string().regex(/^[6-9]\d{9}$/, 'Please enter a valid 10-digit Indian mobile number.'),
-  email:         z.union([z.literal(''), z.string().email('Please enter a valid email address.')]).optional(),
-  location:      z.string().min(2, 'Please enter your location or city.'),
-  propertyType:  z.enum(['Residential', 'Commercial', 'Industrial'], { errorMap: () => ({ message: 'Please select a property type.' }) }),
-  serviceRequired: z.enum(
-    ['Solar Panel Purchase', 'Site Inspection', 'Solar System Design', 'Installation', 'Complete Solar Solution'],
-    { errorMap: () => ({ message: 'Please select a service.' }) }
-  ),
-  monthlyBill:   z.string().optional(),
-  message:       z.string().optional(),
-  consent:       z.literal(true, { errorMap: () => ({ message: 'Please confirm your consent to proceed.' }) }),
-});
+/* Official WhatsApp SVG */
+function WhatsAppSVG() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 48 48" fill="none" aria-hidden xmlns="http://www.w3.org/2000/svg">
+      <path fill="#fff" d="M33.945 14.04A13.802 13.802 0 0 0 24.02 10C16.83 10 11 15.832 11 23.02c0 2.29.599 4.524 1.74 6.494L11 38l8.688-2.28a13.87 13.87 0 0 0 6.33 1.56h.006C33.21 37.28 39 31.447 39 24.26c0-3.684-1.433-7.148-4.055-9.22ZM24.02 34.95h-.005a11.52 11.52 0 0 1-5.874-1.607l-.42-.25-4.36 1.143 1.164-4.25-.274-.436a11.478 11.478 0 0 1-1.761-6.13c0-6.348 5.16-11.51 11.508-11.51a11.43 11.43 0 0 1 8.14 3.376 11.43 11.43 0 0 1 3.363 8.14c-.003 6.35-5.162 11.524-11.48 11.524Zm6.312-8.627c-.345-.173-2.042-1.007-2.36-1.124-.316-.115-.547-.172-.776.173-.23.345-.893 1.122-1.094 1.352-.2.23-.402.258-.747.086-.345-.172-1.456-.537-2.775-1.713-1.026-.916-1.718-2.047-1.92-2.392-.2-.344-.022-.53.15-.702.155-.154.345-.402.518-.603.172-.2.23-.345.345-.575.115-.23.058-.432-.029-.604-.086-.172-.776-1.872-1.063-2.562-.28-.673-.565-.582-.777-.592-.2-.009-.43-.011-.66-.011-.23 0-.603.086-.919.432-.316.345-1.207 1.18-1.207 2.878 0 1.697 1.236 3.337 1.407 3.567.172.23 2.432 3.714 5.892 5.209.824.355 1.467.568 1.969.727.827.263 1.58.226 2.174.137.663-.099 2.042-.835 2.33-1.641.288-.806.288-1.497.202-1.642-.086-.144-.316-.23-.661-.402Z"/>
+    </svg>
+  );
+}
 
-const propertyTypes   = ['Residential', 'Commercial', 'Industrial'];
-const serviceOptions  = ['Solar Panel Purchase', 'Site Inspection', 'Solar System Design', 'Installation', 'Complete Solar Solution'];
+const WEB3FORMS_KEY = '52d2838f-fc0b-4eb1-b9e2-8cdb25d2ec8b';
+
+const customerCategories = ['Residential', 'Commercial', 'Industrial', 'Agricultural'];
+
+const serviceOptions = [
+  'Solar Panels', 'Solar Inverters', 'Solar Batteries',
+  'Residential Installation', 'Commercial Installation', 'Industrial Installation',
+  'Agricultural Solar', 'Solar Water Pumps', 'Solar Fencing',
+  'Hybrid Solar', 'Site Inspection', 'Complete Solar Solution',
+];
 
 const whatsappUrl = () => {
-  if (!business.whatsapp || business.whatsapp === '+91XXXXXXXXXX') return null;
+  if (!business.whatsapp || business.whatsapp.includes('X')) return null;
   const num = business.whatsapp.replace(/\D/g, '');
   const msg = encodeURIComponent(business.whatsappMessage);
   return `https://wa.me/${num}?text=${msg}`;
 };
-
-function FieldError({ message }) {
-  if (!message) return null;
-  return (
-    <p role="alert" className="mt-1.5 flex items-center gap-1.5 text-red-600 text-xs font-medium">
-      <AlertCircle size={12} />
-      {message}
-    </p>
-  );
-}
 
 function Label({ htmlFor, children, required }) {
   return (
@@ -54,57 +45,63 @@ function Label({ htmlFor, children, required }) {
   );
 }
 
-const inputCls = (hasError) =>
-  `w-full px-4 py-3 rounded-xl border text-text-primary text-sm bg-white placeholder:text-text-secondary/60
-   focus:outline-none focus:ring-2 transition-all duration-150
-   ${hasError
-     ? 'border-red-300 focus:ring-red-400'
-     : 'border-border focus:border-forest-400 focus:ring-forest-400/30'}`;
+const inputCls = 'w-full px-4 py-3 rounded-xl border border-border text-text-primary text-sm bg-white placeholder:text-text-secondary/60 focus:outline-none focus:ring-2 focus:border-forest-400 focus:ring-forest-400/30 transition-all duration-150';
 
 /* ── Contact detail item ─────────────────────────────────────────────── */
-function ContactItem({ icon: Icon, label, value, href }) {
+function ContactItem({ icon: Icon, label, value, href, className = '' }) {
   const inner = (
-    <div className="flex items-start gap-3.5">
-      <span className="mt-0.5 flex h-9 w-9 items-center justify-center rounded-xl bg-forest-50 border border-forest-100 flex-shrink-0">
-        <Icon size={16} className="text-forest-700" strokeWidth={2} />
+    <div className={`flex items-start gap-3.5 ${className}`}>
+      <span className="mt-0.5 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-forest-50 border border-forest-100">
+        <Icon size={17} className="text-forest-700" strokeWidth={2} />
       </span>
       <div>
-        <p className="text-xs font-medium text-text-secondary mb-0.5">{label}</p>
+        <p className="text-xs font-semibold text-text-secondary uppercase tracking-wide mb-0.5">{label}</p>
         <p className="text-sm font-medium text-text-primary leading-snug">{value}</p>
       </div>
     </div>
   );
-  return href ? <a href={href} className="block hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-700 rounded-lg">{inner}</a> : <div>{inner}</div>;
+  return href
+    ? <a href={href} className="block hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-700 rounded-lg" target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}>{inner}</a>
+    : <div>{inner}</div>;
 }
 
 /* ── Main section ─────────────────────────────────────────────────────── */
 export default function Contact() {
   const wa = whatsappUrl();
   const [submitState, setSubmitState] = useState(null); // null | 'loading' | { success, message }
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const formRef = useRef(null);
 
-  const {
-    register,
-    handleSubmit,
-    setValue,
-    reset,
-    formState: { errors, isSubmitting },
-  } = useForm({ resolver: zodResolver(schema), mode: 'onBlur' });
+  const onSubmit = async (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setSubmitState(null);
 
-  /* Pre-select service when triggered by a solution card CTA */
-  useEffect(() => {
-    const handler = (e) => {
-      const map = { residential: 'Complete Solar Solution', commercial: 'Complete Solar Solution', industrial: 'Complete Solar Solution' };
-      if (map[e.detail]) setValue('serviceRequired', map[e.detail], { shouldValidate: false });
-    };
-    window.addEventListener('preselect-service', handler);
-    return () => window.removeEventListener('preselect-service', handler);
-  }, [setValue]);
+    const formData = new FormData(e.target);
+    formData.append('access_key', WEB3FORMS_KEY);
+    // Label the email subject so it shows nicely in inbox
+    formData.append('subject', 'New Solar Enquiry – Solar Arise Website');
+    formData.append('from_name', 'Solar Arise Website');
 
-  const onSubmit = async (data) => {
-    setSubmitState('loading');
-    const result = await submitLead(data);
-    setSubmitState(result);
-    if (result.success) reset();
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formData,
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSubmitState({ success: true, message: 'Thank you! Your enquiry has been received. We will be in touch shortly.' });
+        formRef.current?.reset();
+        // Also save to MongoDB Atlas (for admin panel) – fire and forget
+        saveLead(Object.fromEntries(new FormData(e.target)));
+      } else {
+        setSubmitState({ success: false, message: data.message || 'Something went wrong. Please try again or call us directly.' });
+      }
+    } catch {
+      setSubmitState({ success: false, message: 'Unable to reach the server. Please check your internet connection or call us directly.' });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -112,8 +109,8 @@ export default function Contact() {
       <Container>
         <SectionHeading
           eyebrow="Get in Touch"
-          title="Let's Build Your Solar Future."
-          subtitle="Tell us about your requirements, and our team will help you explore the right solar solution for your property."
+          title="Let's Start Your Solar Journey."
+          subtitle="Looking for a solar energy solution? Contact SOLAR ARISE to discuss your requirements and request a personalised quotation."
         />
 
         <div className="grid lg:grid-cols-5 gap-10 lg:gap-14 items-start">
@@ -126,25 +123,74 @@ export default function Contact() {
             transition={{ duration: 0.6 }}
             className="lg:col-span-2 space-y-5"
           >
-            <div className="bg-white rounded-2xl border border-border shadow-card p-6 space-y-5">
-              <h3 className="font-heading font-semibold text-text-primary text-base mb-1">Contact Details</h3>
-
-              {business.phone !== '+91-XXXXXXXXXX' && (
-                <ContactItem icon={Phone} label="Phone" value={business.phone} href={`tel:${business.phone}`} />
-              )}
-              {business.email && (
-                <ContactItem icon={Mail} label="Email" value={business.email} href={`mailto:${business.email}`} />
-              )}
-              {business.address && business.address !== 'Your Office Address, City, State – PIN' && (
-                <ContactItem icon={MapPin} label="Office Address" value={business.address} />
-              )}
-              {business.businessHours && (
-                <ContactItem icon={Clock} label="Business Hours" value={business.businessHours} />
-              )}
-              {business.serviceAreas && (
-                <ContactItem icon={MapPin} label="Service Area" value={business.serviceAreas} />
-              )}
+            {/* Company name card */}
+            <div className="bg-forest-900 text-white rounded-2xl p-6 shadow-[0_8px_32px_rgba(15,76,58,0.25)]">
+              <div className="flex items-center gap-3 mb-3">
+                <img
+                  src="/solar_arise.png"
+                  alt="Solar Arise logo"
+                  className="h-10 w-auto object-contain"
+                  loading="lazy"
+                />
+              </div>
+              <p className="text-white/70 text-sm leading-relaxed">
+                {business.tagline}
+              </p>
+              <p className="text-white/50 text-xs mt-2 font-medium">Director: {business.director}</p>
             </div>
+
+            {/* Contact details card */}
+            <div className="bg-white rounded-2xl border border-border shadow-card p-6 space-y-5">
+              <h3 className="font-heading font-semibold text-text-primary text-base">Contact Details</h3>
+
+              <ContactItem
+                icon={Phone}
+                label="Primary Phone"
+                value={business.phone}
+                href={`tel:${business.phone.replace(/[^+\d]/g, '')}`}
+              />
+              <ContactItem
+                icon={Phone}
+                label="Alternative Phone"
+                value={business.phoneAlt}
+                href={`tel:${business.phoneAlt.replace(/[^+\d]/g, '')}`}
+              />
+              <ContactItem
+                icon={Mail}
+                label="Email"
+                value={business.email}
+                href={`mailto:${business.email}`}
+              />
+              <ContactItem
+                icon={MapPin}
+                label="Office Address"
+                value={business.address}
+              />
+              <ContactItem
+                icon={Clock}
+                label="Business Hours"
+                value={business.businessHours}
+              />
+              <ContactItem
+                icon={MapPin}
+                label="Service Area"
+                value={business.serviceAreas}
+              />
+            </div>
+
+            {/* Maps link */}
+            {business.googleMapsUrl && (
+              <a
+                href={business.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2.5 w-full px-6 py-3.5 rounded-2xl bg-white border border-border text-text-primary font-semibold font-heading text-sm hover:bg-surface hover:border-forest-300 transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-700 focus-visible:ring-offset-2"
+              >
+                <MapPin size={18} className="text-forest-700" />
+                Get Directions on Google Maps
+                <ExternalLink size={14} className="text-text-secondary" />
+              </a>
+            )}
 
             {/* WhatsApp CTA */}
             {wa && (
@@ -152,11 +198,19 @@ export default function Contact() {
                 href={wa}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-3 w-full px-6 py-4 rounded-2xl bg-[#25D366] text-white font-semibold font-heading text-sm hover:bg-[#20bd5c] transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2"
+                className="flex items-center justify-center gap-3 w-full px-6 py-4 rounded-2xl bg-[#25D366] text-white font-semibold font-heading text-sm hover:bg-[#1fb957] active:bg-[#18a34c] transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2"
               >
-                <MessageCircle size={20} />
+                <WhatsAppSVG />
                 Chat on WhatsApp
               </a>
+            )}
+
+            {/* GSTIN note */}
+            {business.gstin && (
+              <p className="text-center text-xs text-text-secondary/60">
+                GSTIN: {business.gstin}
+                <span className="block mt-0.5 italic">Confirm with client before publishing</span>
+              </p>
             )}
           </motion.div>
 
@@ -168,7 +222,8 @@ export default function Contact() {
             transition={{ duration: 0.6 }}
             className="lg:col-span-3 bg-white rounded-3xl border border-border shadow-card p-8"
           >
-            <h3 className="font-heading font-bold text-text-primary text-lg mb-6">Request My Free Quote</h3>
+            <h3 className="font-heading font-bold text-text-primary text-xl mb-2">Request My Free Quote</h3>
+            <p className="text-text-secondary text-sm mb-7">Fill in the form and we will get in touch to discuss your requirements.</p>
 
             {/* Success state */}
             {submitState?.success && (
@@ -178,26 +233,32 @@ export default function Contact() {
               </div>
             )}
 
-            {/* Error / not-configured state */}
+            {/* Error state */}
             {submitState && !submitState.success && submitState !== 'loading' && (
-              <div role="alert" className="flex items-start gap-3 p-4 mb-6 rounded-xl bg-red-50 border border-red-200 text-red-800">
+              <div role="alert" className="flex items-start gap-3 p-4 mb-6 rounded-xl bg-amber-50 border border-amber-200 text-amber-800">
                 <AlertCircle size={18} className="flex-shrink-0 mt-0.5" />
-                <p className="text-sm font-medium">{submitState.message}</p>
+                <div>
+                  <p className="text-sm font-medium">{submitState.message}</p>
+                  <p className="text-xs mt-1 text-amber-700">
+                    Alternatively, call us on{' '}
+                    <a href={`tel:${business.phone.replace(/[^+\d]/g, '')}`} className="font-semibold underline">{business.phone}</a>
+                    {' '}or email{' '}
+                    <a href={`mailto:${business.email}`} className="font-semibold underline">{business.email}</a>
+                  </p>
+                </div>
               </div>
             )}
 
-            <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
+            <form ref={formRef} onSubmit={onSubmit} noValidate className="space-y-5">
               {/* Row 1: Name + Mobile */}
               <div className="grid sm:grid-cols-2 gap-5">
                 <div>
                   <Label htmlFor="fullName" required>Full Name</Label>
-                  <input id="fullName" type="text" autoComplete="name" placeholder="Your full name" {...register('fullName')} className={inputCls(!!errors.fullName)} />
-                  <FieldError message={errors.fullName?.message} />
+                  <input id="fullName" name="fullName" type="text" autoComplete="name" placeholder="Your full name" required className={inputCls} />
                 </div>
                 <div>
                   <Label htmlFor="mobile" required>Mobile Number</Label>
-                  <input id="mobile" type="tel" autoComplete="tel" placeholder="10-digit mobile number" maxLength={10} {...register('mobile')} className={inputCls(!!errors.mobile)} />
-                  <FieldError message={errors.mobile?.message} />
+                  <input id="mobile" name="mobile" type="tel" autoComplete="tel" placeholder="10-digit mobile number" maxLength={10} required className={inputCls} />
                 </div>
               </div>
 
@@ -205,46 +266,42 @@ export default function Contact() {
               <div className="grid sm:grid-cols-2 gap-5">
                 <div>
                   <Label htmlFor="email">Email Address <span className="text-text-secondary text-xs font-normal">(optional)</span></Label>
-                  <input id="email" type="email" autoComplete="email" placeholder="your@email.com" {...register('email')} className={inputCls(!!errors.email)} />
-                  <FieldError message={errors.email?.message} />
+                  <input id="email" name="email" type="email" autoComplete="email" placeholder="your@email.com" className={inputCls} />
                 </div>
                 <div>
                   <Label htmlFor="location" required>Location / City</Label>
-                  <input id="location" type="text" placeholder="Your city or district" {...register('location')} className={inputCls(!!errors.location)} />
-                  <FieldError message={errors.location?.message} />
+                  <input id="location" name="location" type="text" placeholder="Your city or district" required className={inputCls} />
                 </div>
               </div>
 
-              {/* Row 3: Property type + Service */}
+              {/* Row 3: Customer category + Service */}
               <div className="grid sm:grid-cols-2 gap-5">
                 <div>
-                  <Label htmlFor="propertyType" required>Property Type</Label>
-                  <select id="propertyType" {...register('propertyType')} className={inputCls(!!errors.propertyType)}>
-                    <option value="">Select type</option>
-                    {propertyTypes.map((t) => <option key={t} value={t}>{t}</option>)}
+                  <Label htmlFor="customerCategory" required>Customer Category</Label>
+                  <select id="customerCategory" name="customerCategory" required className={inputCls}>
+                    <option value="">Select category</option>
+                    {customerCategories.map((t) => <option key={t} value={t}>{t}</option>)}
                   </select>
-                  <FieldError message={errors.propertyType?.message} />
                 </div>
                 <div>
-                  <Label htmlFor="serviceRequired" required>Service Required</Label>
-                  <select id="serviceRequired" {...register('serviceRequired')} className={inputCls(!!errors.serviceRequired)}>
-                    <option value="">Select service</option>
-                    {serviceOptions.map((s) => <option key={s} value={s}>{s}</option>)}
+                  <Label htmlFor="serviceRequired" required>Required Product or Service</Label>
+                  <select id="serviceRequired" name="serviceRequired" required className={inputCls}>
+                    <option value="">Select product or service</option>
+                    {['Solar Panels','Solar Inverters','Solar Batteries','Residential Installation','Commercial Installation','Industrial Installation','Agricultural Solar','Solar Water Pumps','Solar Fencing','Hybrid Solar','Site Inspection','Complete Solar Solution'].map((s) => <option key={s} value={s}>{s}</option>)}
                   </select>
-                  <FieldError message={errors.serviceRequired?.message} />
                 </div>
               </div>
 
-              {/* Monthly bill (optional) */}
+              {/* Monthly bill */}
               <div>
-                <Label htmlFor="monthlyBill">Approx. Monthly Electricity Bill <span className="text-text-secondary text-xs font-normal">(optional)</span></Label>
-                <input id="monthlyBill" type="text" placeholder="e.g. ₹2,000 – ₹5,000" {...register('monthlyBill')} className={inputCls(false)} />
+                <Label htmlFor="monthlyBill">Approximate Monthly Electricity Bill <span className="text-text-secondary text-xs font-normal">(optional)</span></Label>
+                <input id="monthlyBill" name="monthlyBill" type="text" placeholder="e.g. ₹2,000 – ₹5,000" className={inputCls} />
               </div>
 
               {/* Message */}
               <div>
-                <Label htmlFor="message">Project Requirements / Message <span className="text-text-secondary text-xs font-normal">(optional)</span></Label>
-                <textarea id="message" rows={3} placeholder="Share any details about your property, existing setup, or requirements..." {...register('message')} className={`${inputCls(false)} resize-none`} />
+                <Label htmlFor="message">Project Details / Message <span className="text-text-secondary text-xs font-normal">(optional)</span></Label>
+                <textarea id="message" name="message" rows={3} placeholder="Share any details about your property, current setup, or specific requirements..." className={`${inputCls} resize-none`} />
               </div>
 
               {/* Consent */}
@@ -252,26 +309,30 @@ export default function Contact() {
                 <label className="flex items-start gap-3 cursor-pointer group">
                   <input
                     type="checkbox"
-                    {...register('consent')}
+                    name="consent"
+                    required
                     className="mt-0.5 h-4 w-4 rounded border-border text-forest-900 focus:ring-forest-400 flex-shrink-0"
                   />
                   <span className="text-sm text-text-secondary leading-snug">
-                    I consent to being contacted by the solar energy team regarding my enquiry.*
+                    I consent to being contacted by SOLAR ARISE regarding my solar energy enquiry.*
                   </span>
                 </label>
-                <FieldError message={errors.consent?.message} />
               </div>
 
               {/* Submit */}
               <button
                 type="submit"
-                disabled={isSubmitting || submitState === 'loading'}
-                className="flex w-full items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-forest-900 text-white font-semibold font-heading text-base hover:bg-forest-800 transition-all duration-200 shadow-[0_4px_16px_rgba(15,76,58,0.2)] hover:shadow-[0_6px_24px_rgba(15,76,58,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-900 focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed"
+                disabled={isSubmitting}
+                className="flex w-full items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-forest-900 text-white font-semibold font-heading text-base hover:bg-forest-800 transition-all duration-200 shadow-[0_4px_20px_rgba(15,76,58,0.25)] hover:shadow-[0_8px_28px_rgba(15,76,58,0.32)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-900 focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                {(isSubmitting || submitState === 'loading') ? (
+                {isSubmitting ? (
                   <><Loader2 size={18} className="animate-spin" /> Sending…</>
                 ) : 'Request My Free Quote'}
               </button>
+
+              <p className="text-center text-xs text-text-secondary/60">
+                * Required field. Your information is used solely to respond to your enquiry.
+              </p>
             </form>
           </motion.div>
         </div>

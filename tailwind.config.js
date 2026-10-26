@@ -18,7 +18,7 @@ export default {
           700: '#1b5743',
           800: '#164537',
           900: '#0F4C3A',
-          950: '#082b21',
+          950: '#073B2A',
         },
         solar: {
           50:  '#fffbeb',
@@ -32,11 +32,12 @@ export default {
           800: '#92400e',
           900: '#78350f',
         },
-        surface: '#F3F7F4',
-        border:  '#E4EBE6',
+        surface:  '#F3F8F5',
+        'surface-alt': '#F8FAF9',
+        border:   '#E2EAE5',
         text: {
-          primary:   '#202A27',
-          secondary: '#66736D',
+          primary:   '#172B24',
+          secondary: '#65736B',
         },
       },
       fontFamily: {
@@ -47,18 +48,18 @@ export default {
         container: '1280px',
       },
       borderRadius: {
-        xl:  '1rem',
+        xl:    '1rem',
         '2xl': '1.25rem',
         '3xl': '1.5rem',
         '4xl': '2rem',
       },
       boxShadow: {
-        card:   '0 2px 16px 0 rgba(15,76,58,0.07)',
+        card:       '0 2px 16px 0 rgba(15,76,58,0.07)',
         'card-hover': '0 8px 40px 0 rgba(15,76,58,0.14)',
-        float:  '0 4px 24px 0 rgba(15,76,58,0.12)',
+        float:      '0 4px 24px 0 rgba(15,76,58,0.12)',
       },
       animation: {
-        'fade-in': 'fadeIn 0.6s ease forwards',
+        'fade-in':  'fadeIn 0.6s ease forwards',
         'slide-up': 'slideUp 0.6s ease forwards',
       },
       keyframes: {

@@ -3,50 +3,62 @@
 export const faqs = [
   {
     id: 1,
-    question: 'How do I know which solar system is suitable for my property?',
+    question: 'What types of solar systems does SOLAR ARISE provide?',
     answer:
-      'The right solar system depends on your property type, available rooftop or installation space, and your electricity usage patterns. Our team conducts a site inspection and assessment to understand your requirements before recommending an appropriate system configuration.',
+      'SOLAR ARISE provides residential, commercial, industrial, and agricultural solar solutions. Our product range includes solar panels, inverters, batteries, solar power plants, solar generators, solar water pumps, solar fencing, and hybrid solar systems. We offer both on-grid and off-grid configurations depending on your requirements.',
   },
   {
     id: 2,
-    question: 'Do you provide site inspections before installation?',
+    question: 'What is the difference between on-grid and off-grid solar?',
     answer:
-      'Yes. We conduct a thorough site inspection as part of our process. This helps us evaluate the installation space, assess technical feasibility, and plan a system design that suits your property conditions.',
+      'On-grid systems are connected to the electricity distribution network and work alongside your grid supply. Off-grid systems operate independently and typically include battery storage — these are suited for locations where grid supply is unavailable or unsuitable. Hybrid systems combine elements of both, based on system design.',
   },
   {
     id: 3,
-    question: 'Can I request a customised solar solution?',
+    question: 'Do you provide solar installation for homes?',
     answer:
-      'Absolutely. We design solar systems tailored to each project. Whether it is a home, office, or industrial facility, we plan the system configuration based on your specific space, requirements, and electricity usage.',
+      'Yes. We provide residential solar installations including rooftop solar systems. Our process includes site inspection, customised system design, professional installation, testing, and commissioning.',
   },
   {
     id: 4,
-    question: 'Do you provide solar panels and installation together?',
+    question: 'Can solar systems be installed for commercial and industrial properties?',
     answer:
-      'Yes. We offer an end-to-end service that includes solar panel supply, system design, professional installation, testing, and commissioning. You do not need to coordinate multiple vendors separately.',
+      'Yes. We provide solar solutions for commercial buildings, offices, shops, institutions, and industrial facilities. System design is tailored based on the property, energy requirements, and site conditions.',
   },
   {
     id: 5,
-    question: 'How long does installation usually take?',
+    question: 'Do you provide solar pumps for agriculture?',
     answer:
-      'Installation timelines vary depending on the size and complexity of the project, site conditions, any required approvals, and equipment availability. We will provide an estimated timeline after the site inspection and finalisation of the system design.',
+      'Yes. We supply and install solar water pump systems suitable for agricultural irrigation and rural water supply. We also provide solar fencing for agricultural land protection.',
   },
   {
     id: 6,
-    question: 'What happens after installation is completed?',
+    question: 'Is a site inspection necessary before installation?',
     answer:
-      'After installation, we carry out system testing and commissioning to verify that the setup is functioning correctly. We also guide you through basic operation and provide information on how to reach us if you need support.',
+      'Yes. A site inspection is an important part of our process. It allows our team to assess the installation space, evaluate technical feasibility, and plan a solar configuration suited to your specific property.',
   },
   {
     id: 7,
-    question: 'Can solar reduce my electricity bill?',
+    question: 'Can I request a customised solar system?',
     answer:
-      'Solar generation can help reduce your dependence on purchased grid electricity. The actual impact on your electricity bill depends on factors such as your electricity usage, the system size, local tariff structures, and solar generation conditions at your location. We do not guarantee specific savings figures.',
+      'Yes. We design solar systems tailored to each project. Whether it is a home, office, industrial facility, or agricultural property, we plan the system configuration based on your specific space, requirements, and electricity usage.',
   },
   {
     id: 8,
-    question: 'How can I request a quotation?',
+    question: 'Are financing or EMI options available?',
     answer:
-      'You can fill in our quotation request form on this page, call or WhatsApp us directly, or send us an email. Our team will get in touch to understand your requirements and guide you through the next steps.',
+      'Bank loan and EMI options may be available for eligible solar projects. Please contact our team to discuss current financing options. Availability and terms are subject to lender approval and prevailing conditions.',
+  },
+  {
+    id: 9,
+    question: 'How long does solar installation take?',
+    answer:
+      'Installation timelines depend on the size and complexity of the project, site conditions, equipment availability, and any required approvals. We will provide an estimated timeline after the site inspection and finalisation of the system design.',
+  },
+  {
+    id: 10,
+    question: 'How do I request a quotation?',
+    answer:
+      'You can fill in our quotation request form on this page, call us on 97892 81759 or 96002 81759, or email us at solararise1@gmail.com. Our team will get in touch to understand your requirements and guide you through the next steps.',
   },
 ];
