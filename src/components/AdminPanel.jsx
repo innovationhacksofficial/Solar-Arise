@@ -8,16 +8,16 @@ import {
 } from 'lucide-react';
 import SolarAriseLogo from './SolarAriseLogo';
 import { uploadToCloudinary, isCloudinaryConfigured } from '../lib/cloudinary';
+import { verifyAdminPassword } from '../lib/adminAuth';
 import { DEFAULT_PROJECTS } from '../data/defaultProjects';
 
 /* ─────────────────────────────────────────────
    CONSTANTS
 ───────────────────────────────────────────── */
-// ⚠️ Password stored ONLY in env — never hardcoded in bundle
-// Set VITE_ADMIN_PASS in Vercel env vars & local .env
-const _AP = import.meta.env.VITE_ADMIN_PASS || '';
 const STORAGE_KEY = 'solar_admin_projects';
-const LOCKOUT_KEY = 'solar_admin_lockout';
+const LOCKOUT_KEY = 'solar_admin_lockout_v2';
+const SESSION_TOKEN_KEY = 'solar_admin_token_v2';
+const SESSION_TS_KEY = 'solar_admin_ts_v2';
 const MAX_ATTEMPTS = 5;
 const LOCKOUT_MS   = 15 * 60 * 1000; // 15 minutes
 const SESSION_TIMEOUT_MS = 30 * 60 * 1000; // 30 minutes
@@ -31,7 +31,11 @@ function saveLockout(obj) {
 }
 function isLockedOut() {
   const { until } = getLockout();
-  return until && Date.now() < until;
+  if (until && Date.now() >= until) {
+    clearLockout();
+    return false;
+  }
+  return Boolean(until && Date.now() < until);
 }
 function getRemainingLockout() {
   const { until } = getLockout();
@@ -40,7 +44,8 @@ function getRemainingLockout() {
 }
 function recordFailedAttempt() {
   const data = getLockout();
-  const attempts = (data.attempts || 0) + 1;
+  const baseAttempts = (data.until && Date.now() >= data.until) ? 0 : (data.attempts || 0);
+  const attempts = baseAttempts + 1;
   if (attempts >= MAX_ATTEMPTS) {
     saveLockout({ attempts, until: Date.now() + LOCKOUT_MS });
   } else {
@@ -56,14 +61,20 @@ function clearLockout() {
 function makeToken() {
   return `${Math.random().toString(36).slice(2)}_${Date.now()}`;
 }
+function clearLegacyStorage() {
+  sessionStorage.removeItem('solar_admin_token');
+  sessionStorage.removeItem('solar_admin_ts');
+  localStorage.removeItem('solar_admin_lockout');
+}
 function saveSession() {
   const token = makeToken();
-  sessionStorage.setItem('solar_admin_token', token);
-  sessionStorage.setItem('solar_admin_ts', Date.now().toString());
+  sessionStorage.setItem(SESSION_TOKEN_KEY, token);
+  sessionStorage.setItem(SESSION_TS_KEY, Date.now().toString());
 }
 function checkSession() {
-  const token = sessionStorage.getItem('solar_admin_token');
-  const ts = parseInt(sessionStorage.getItem('solar_admin_ts') || '0', 10);
+  clearLegacyStorage();
+  const token = sessionStorage.getItem(SESSION_TOKEN_KEY);
+  const ts = parseInt(sessionStorage.getItem(SESSION_TS_KEY) || '0', 10);
   if (!token || !ts) return false;
   if (Date.now() - ts > SESSION_TIMEOUT_MS) {
     clearSession();
@@ -72,13 +83,14 @@ function checkSession() {
   return true;
 }
 function touchSession() {
-  if (sessionStorage.getItem('solar_admin_token')) {
-    sessionStorage.setItem('solar_admin_ts', Date.now().toString());
+  if (sessionStorage.getItem(SESSION_TOKEN_KEY)) {
+    sessionStorage.setItem(SESSION_TS_KEY, Date.now().toString());
   }
 }
 function clearSession() {
-  sessionStorage.removeItem('solar_admin_token');
-  sessionStorage.removeItem('solar_admin_ts');
+  clearLegacyStorage();
+  sessionStorage.removeItem(SESSION_TOKEN_KEY);
+  sessionStorage.removeItem(SESSION_TS_KEY);
 }
 
 const CATEGORY_OPTIONS = [
@@ -216,6 +228,7 @@ export default function AdminPanel({ isOpen, onClose }) {
   const [pwInput, setPwInput]             = useState('');
   const [pwError, setPwError]             = useState('');
   const [showPw, setShowPw]               = useState(false);
+  const [isCheckingAuth, setIsCheckingAuth] = useState(false);
   const [projects, setProjects]           = useState(() => getAdminProjects());
   const [editId, setEditId]               = useState(null);
   const [form, setForm]                   = useState(EMPTY_FORM);
@@ -227,10 +240,19 @@ export default function AdminPanel({ isOpen, onClose }) {
   const [confirmRestore, setConfirmRestore] = useState(false);
   const [tab, setTab]                     = useState('projects'); // 'projects' | 'add'
   const fileRef                           = useRef(null);
+  const pwFieldNameRef                    = useRef(`admin-pw-${Math.random().toString(36).slice(2)}`);
+  const onCloseRef                        = useRef(onClose);
+  onCloseRef.current                      = onClose;
 
   const hasCloudinaryEnv = isCloudinaryConfigured();
 
   useEffect(() => {
+    const valid = checkSession();
+    setAuthed(valid);
+    if (!valid) {
+      setPwInput('');
+      setPwError('');
+    }
     if (isOpen) setProjects(getAdminProjects());
   }, [isOpen]);
 
@@ -247,11 +269,21 @@ export default function AdminPanel({ isOpen, onClose }) {
   /* ── Session activity touch ── */
   useEffect(() => {
     if (!authed) return;
+    const handleActivity = () => touchSession();
+    window.addEventListener('pointerdown', handleActivity, { passive: true });
+    window.addEventListener('keydown', handleActivity, { passive: true });
     const interval = setInterval(() => {
-      if (!checkSession()) { setAuthed(false); onClose(); }
-      else touchSession();
+      if (!checkSession()) {
+        clearSession();
+        setAuthed(false);
+        onCloseRef.current?.();
+      }
     }, 60000); // check every 1 min
-    return () => clearInterval(interval);
+    return () => {
+      window.removeEventListener('pointerdown', handleActivity);
+      window.removeEventListener('keydown', handleActivity);
+      clearInterval(interval);
+    };
   }, [authed]);
 
   const showToast = (msg, type = 'success') => {
@@ -260,8 +292,9 @@ export default function AdminPanel({ isOpen, onClose }) {
   };
 
   /* ── Auth ── */
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
+    if (isCheckingAuth) return;
 
     // Brute-force lockout check
     if (isLockedOut()) {
@@ -270,21 +303,32 @@ export default function AdminPanel({ isOpen, onClose }) {
       return;
     }
 
-    const correct = _AP && pwInput === _AP;
-    if (correct) {
-      clearLockout();
-      saveSession();
-      setAuthed(true);
-      setPwError(''); setPwInput('');
-    } else {
-      const attempts = recordFailedAttempt();
-      const remaining = MAX_ATTEMPTS - attempts;
-      if (isLockedOut()) {
-        setPwError(`Too many failed attempts. Locked for 15 minutes.`);
+    if (!pwInput) {
+      setPwError('Please enter the admin password.');
+      return;
+    }
+
+    setIsCheckingAuth(true);
+    try {
+      const correct = await verifyAdminPassword(pwInput);
+      if (correct) {
+        clearLockout();
+        saveSession();
+        setAuthed(true);
+        setPwError('');
+        setPwInput('');
       } else {
-        setPwError(`Incorrect password. ${remaining} attempt${remaining !== 1 ? 's' : ''} left.`);
+        const attempts = recordFailedAttempt();
+        const remaining = Math.max(0, MAX_ATTEMPTS - attempts);
+        if (isLockedOut()) {
+          setPwError(`Too many failed attempts. Locked for 15 minutes.`);
+        } else {
+          setPwError(`Incorrect password. ${remaining} attempt${remaining !== 1 ? 's' : ''} left.`);
+        }
+        setPwInput('');
       }
-      setPwInput('');
+    } finally {
+      setIsCheckingAuth(false);
     }
   };
 
@@ -516,7 +560,7 @@ export default function AdminPanel({ isOpen, onClose }) {
                           autoCorrect="off"
                           autoCapitalize="off"
                           spellCheck={false}
-                          name={`admin-pw-${Date.now()}`}
+                          name={pwFieldNameRef.current}
                           id="admin-pw-field"
                           readOnly={false}
                           className="w-full border-2 border-slate-200 focus:border-[#0866C6] focus:ring-4 focus:ring-[#0866C6]/10 rounded-2xl pl-12 pr-12 py-4 text-[#071B49] font-bold text-base outline-none placeholder:text-slate-300 bg-slate-50 transition-all"
@@ -544,7 +588,8 @@ export default function AdminPanel({ isOpen, onClose }) {
 
                     <button
                       type="submit"
-                      className="w-full py-4 rounded-2xl bg-gradient-to-r from-[#0866C6] to-[#239B35] text-white font-black text-base shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+                      disabled={isCheckingAuth}
+                      className="w-full py-4 rounded-2xl bg-gradient-to-r from-[#0866C6] to-[#239B35] text-white font-black text-base shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2"
                     >
                       <Lock className="w-5 h-5" />
                       Access Admin Panel
