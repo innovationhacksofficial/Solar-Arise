@@ -285,30 +285,41 @@ export default function ContactSection() {
               <div className="text-xs font-black uppercase tracking-wider text-slate-500 mb-3 text-center sm:text-left">
                 Or Connect Directly with Us:
               </div>
-              <div className="flex flex-wrap items-center gap-2.5">
-                <a
-                  href="https://wa.me/919600281759?text=Hello%20Solar%20Arise!%20I%20want%20to%20discuss%20a%20solar%20rooftop%20project."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#25D366]/10 border border-[#25D366]/40 hover:bg-[#25D366] text-[#071B49] hover:text-white text-xs font-black transition-all shadow-sm group"
-                >
-                  <WhatsAppLogo className="w-4 h-4 shrink-0" />
-                  <span>WhatsApp Chat</span>
-                </a>
-                <a
-                  href="tel:+919600281759"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#00AAEE]/10 border border-[#00AAEE]/40 hover:bg-[#00AAEE] text-[#071B49] hover:text-white text-xs font-black transition-all shadow-sm group"
-                >
-                  <PhoneDialerLogo className="w-4 h-4 shrink-0" />
-                  <span>+91 96002 81759</span>
-                </a>
-                <a
-                  href="mailto:solararise1@gmail.com?subject=Direct%20Inquiry%20from%20Website"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-300 hover:bg-slate-200 text-[#071B49] text-xs font-black transition-all shadow-sm group"
-                >
-                  <GmailLogo className="w-4 h-4 shrink-0" />
-                  <span>solararise1@gmail.com</span>
-                </a>
+              <div className="flex flex-col gap-2.5">
+                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+                  <a
+                    href="https://wa.me/919600281759?text=Hello%20Solar%20Arise!%20I%20want%20to%20discuss%20a%20solar%20rooftop%20project."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#25D366]/10 border border-[#25D366]/40 hover:bg-[#25D366] text-[#071B49] hover:text-white text-xs font-black transition-all shadow-sm group"
+                  >
+                    <WhatsAppLogo className="w-4 h-4 shrink-0" />
+                    <span>WhatsApp Chat</span>
+                  </a>
+                  <a
+                    href="tel:+919600281759"
+                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#00AAEE]/10 border border-[#00AAEE]/40 hover:bg-[#00AAEE] text-[#071B49] hover:text-white text-xs font-black transition-all shadow-sm group"
+                  >
+                    <PhoneDialerLogo className="w-4 h-4 shrink-0" />
+                    <span>+91 96002 81759</span>
+                  </a>
+                </div>
+                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+                  <a
+                    href="mailto:contact@solararise.in?subject=Direct%20Inquiry%20from%20Website"
+                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-300 hover:bg-slate-200 text-[#071B49] text-xs font-black transition-all shadow-sm group"
+                  >
+                    <GmailLogo className="w-4 h-4 shrink-0" />
+                    <span>contact@solararise.in</span>
+                  </a>
+                  <a
+                    href="mailto:support@solararise.in?subject=Support%20Request%20from%20Website"
+                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-300 hover:bg-slate-200 text-[#071B49] text-xs font-black transition-all shadow-sm group"
+                  >
+                    <GmailLogo className="w-4 h-4 shrink-0" />
+                    <span>support@solararise.in</span>
+                  </a>
+                </div>
               </div>
             </div>
 

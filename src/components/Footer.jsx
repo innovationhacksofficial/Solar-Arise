@@ -180,9 +180,9 @@ export default function Footer({ onOpenQuoteModal, onOpenExpertModal }) {
                   style: 'bg-[#00AAEE]/20 border-[#00AAEE]/50 hover:bg-[#00AAEE] text-white',
                 },
                 {
-                  label: 'Gmail',
-                  href: 'mailto:solararise1@gmail.com?subject=Solar%20Inquiry%20from%20Website',
-                  title: 'Email solararise1@gmail.com',
+                  label: 'Email',
+                  href: 'mailto:contact@solararise.in?subject=Solar%20Inquiry%20from%20Website',
+                  title: 'Email contact@solararise.in',
                   Logo: GmailLogo,
                   style: 'bg-white/10 border-white/25 hover:bg-white/20 text-white',
                 },
@@ -300,16 +300,25 @@ export default function Footer({ onOpenQuoteModal, onOpenExpertModal }) {
                 </div>
               </div>
 
-              {/* Email with Gmail Logo */}
-              <div className="flex items-center gap-3.5">
-                <GmailLogo className="w-5 h-5 shrink-0" />
-                <a
-                  href="mailto:solararise1@gmail.com?subject=Inquiry%20from%20Solar%20Arise%20Website"
-                  title="Send email to solararise1@gmail.com"
-                  className="hover:text-[#00AAEE] font-semibold text-slate-200 hover:underline transition-colors break-all"
-                >
-                  solararise1@gmail.com
-                </a>
+              {/* Emails with Mail Logo */}
+              <div className="flex items-start gap-3.5">
+                <GmailLogo className="w-5 h-5 shrink-0 mt-0.5" />
+                <div className="flex flex-col gap-1.5">
+                  <a
+                    href="mailto:contact@solararise.in?subject=Inquiry%20from%20Solar%20Arise%20Website"
+                    title="Send email to contact@solararise.in"
+                    className="w-fit font-semibold text-slate-200 hover:text-[#00AAEE] hover:underline transition-colors break-all"
+                  >
+                    contact@solararise.in
+                  </a>
+                  <a
+                    href="mailto:support@solararise.in?subject=Support%20Request%20from%20Solar%20Arise%20Website"
+                    title="Send email to support@solararise.in"
+                    className="w-fit font-semibold text-slate-200 hover:text-[#00AAEE] hover:underline transition-colors break-all"
+                  >
+                    support@solararise.in
+                  </a>
+                </div>
               </div>
 
               {/* Director & GST Info */}
@@ -529,7 +538,7 @@ export default function Footer({ onOpenQuoteModal, onOpenExpertModal }) {
 
                   <h4 className="font-extrabold text-[#071B49] text-base">4. Contact Our Privacy Officer</h4>
                   <p className="font-medium text-slate-600">
-                    For queries regarding data handling, reach Director T. Kathirvel at <a href="mailto:solararise1@gmail.com" className="text-[#0866C6] font-bold underline">solararise1@gmail.com</a> or <a href="tel:+919600281759" className="text-[#239B35] font-bold underline">+91 96002 81759</a>.
+                    For queries regarding data handling, reach Director T. Kathirvel at <a href="mailto:contact@solararise.in" className="text-[#0866C6] font-bold underline">contact@solararise.in</a>, <a href="mailto:support@solararise.in" className="text-[#0866C6] font-bold underline">support@solararise.in</a>, or <a href="tel:+919600281759" className="text-[#239B35] font-bold underline">+91 96002 81759</a>.
                   </p>
                 </>
               )}
