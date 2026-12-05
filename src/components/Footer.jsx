@@ -17,15 +17,15 @@ import SolarAriseLogo from './SolarAriseLogo';
 import { WhatsAppLogo, GmailLogo, PhoneDialerLogo, GoogleMapsLogo } from './BrandLogos';
 
 const NAV = [
-  { label: 'Home',                href: '#home' },
+  { label: 'Home', href: '#home' },
   { label: '3D Solar Experience', href: '#3d-solar-experience' },
-  { label: 'Solar Services',      href: '#services' },
-  { label: 'Completed Projects',  href: '#projects' },
-  { label: 'Government Subsidy',  href: '#subsidy' },
-  { label: 'Why Choose Us',       href: '#why-choose-us' },
-  { label: 'Solar Products',      href: '#products' },
-  { label: 'FAQs',                href: '#faq' },
-  { label: 'Contact Us',          href: '#contact' },
+  { label: 'Solar Services', href: '#services' },
+  { label: 'Completed Projects', href: '#projects' },
+  { label: 'Government Subsidy', href: '#subsidy' },
+  { label: 'Why Choose Us', href: '#why-choose-us' },
+  { label: 'Solar Products', href: '#products' },
+  { label: 'FAQs', href: '#faq' },
+  { label: 'Contact Us', href: '#contact' },
 ];
 
 
@@ -65,7 +65,7 @@ export default function Footer({ onOpenQuoteModal, onOpenExpertModal }) {
         });
         try {
           window.history.pushState(null, '', href);
-        } catch (_) {}
+        } catch (_) { }
       }
     }
   };
@@ -247,7 +247,7 @@ export default function Footer({ onOpenQuoteModal, onOpenExpertModal }) {
               Contact Us
             </h2>
             <address className="not-italic space-y-5 text-[14px] text-slate-300 leading-relaxed font-body">
-              
+
               {/* Address with Google Maps link */}
               <div className="flex items-start gap-3.5">
                 <GoogleMapsLogo className="w-5 h-5 shrink-0 mt-0.5" />
@@ -330,14 +330,14 @@ export default function Footer({ onOpenQuoteModal, onOpenExpertModal }) {
             {/* Hours card */}
             <div className="rounded-2xl border border-white/15 bg-white/5 backdrop-blur-md p-6 space-y-4 mb-6 shadow-lg">
               <div className="flex justify-between items-center">
-                <span className="text-[14px] font-bold text-slate-300 font-body">Mon – Sat</span>
-                <span className="text-[14px] font-black text-white">9 AM – 7:30 PM</span>
+                <span className="text-[14px] font-bold text-slate-300 font-body">Sun - Sat</span>
+                <span className="text-[14px] font-black text-white">24-Hrs</span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-[14px] font-bold text-slate-300 font-body">Sunday</span>
                 <span className="text-[14px] italic font-semibold text-slate-400">By Appt.</span>
               </div>
-              
+
               {/* Clickable 24/7 Helpline */}
               <div className="pt-3 border-t border-white/10">
                 <a
@@ -467,33 +467,30 @@ export default function Footer({ onOpenQuoteModal, onOpenExpertModal }) {
               <button
                 type="button"
                 onClick={() => setLegalModal('privacy')}
-                className={`flex-1 py-3 px-4 text-center border-b-2 cursor-pointer transition-colors ${
-                  legalModal === 'privacy'
+                className={`flex-1 py-3 px-4 text-center border-b-2 cursor-pointer transition-colors ${legalModal === 'privacy'
                     ? 'border-[#239B35] text-[#239B35] bg-white font-extrabold'
                     : 'border-transparent hover:text-slate-900'
-                }`}
+                  }`}
               >
                 Privacy Policy
               </button>
               <button
                 type="button"
                 onClick={() => setLegalModal('terms')}
-                className={`flex-1 py-3 px-4 text-center border-b-2 cursor-pointer transition-colors ${
-                  legalModal === 'terms'
+                className={`flex-1 py-3 px-4 text-center border-b-2 cursor-pointer transition-colors ${legalModal === 'terms'
                     ? 'border-[#239B35] text-[#239B35] bg-white font-extrabold'
                     : 'border-transparent hover:text-slate-900'
-                }`}
+                  }`}
               >
                 Terms of Use
               </button>
               <button
                 type="button"
                 onClick={() => setLegalModal('guidelines')}
-                className={`flex-1 py-3 px-4 text-center border-b-2 cursor-pointer transition-colors ${
-                  legalModal === 'guidelines'
+                className={`flex-1 py-3 px-4 text-center border-b-2 cursor-pointer transition-colors ${legalModal === 'guidelines'
                     ? 'border-[#239B35] text-[#239B35] bg-white font-extrabold'
                     : 'border-transparent hover:text-slate-900'
-                }`}
+                  }`}
               >
                 Subsidy Guidelines
               </button>
