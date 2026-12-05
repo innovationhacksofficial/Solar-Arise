@@ -1,9 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
   <url>
-    <loc>https://www.solarenergy.in/</loc>
-    <lastmod>2026-10-24</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://solararise.in/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://solararise.in/images/og-image.jpg</image:loc>
+      <image:title>Solar Arise — Rooftop Solar &amp; PM Surya Ghar in Gobichettipalayam, Erode</image:title>
+      <image:caption>MNRE &amp; TANGEDCO empanelled solar EPC contractor in Gobichettipalayam, Erode, Tamil Nadu since 2014.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://solararise.in/images/home-section.png</image:loc>
+      <image:title>Residential Rooftop Solar Home — Solar Arise</image:title>
+      <image:caption>Modern solar-powered home with rooftop photovoltaic panels installed by Solar Arise in Tamil Nadu.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://solararise.in/images/services-hero-tech-campus.jpg</image:loc>
+      <image:title>Commercial &amp; Industrial Solar EPC Solutions</image:title>
+      <image:caption>Commercial and industrial rooftop solar systems up to 1 MW by Solar Arise.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://solararise.in/images/subsidy-hero-indian-villa.jpg</image:loc>
+      <image:title>PM Surya Ghar Rooftop Solar Subsidy in Tamil Nadu</image:title>
+      <image:caption>Indian residential villa with PM Surya Ghar rooftop solar installation and up to ₹1,00,000 subsidy.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://solararise.in/images/project-residential-coimbatore.jpg</image:loc>
+      <image:title>5 kW Residential Rooftop Solar Project in Coimbatore, Tamil Nadu</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://solararise.in/images/project-commercial-chennai.jpg</image:loc>
+      <image:title>100 kW Commercial Solar Installation in Chennai, Tamil Nadu</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://solararise.in/images/project-industrial-hosur.jpg</image:loc>
+      <image:title>1 MW Industrial Solar Plant in Hosur, Tamil Nadu</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://solararise.in/images/project-residential-4.jpg</image:loc>
+      <image:title>8 kW Residential Hybrid Solar Project in Erode, Tamil Nadu</image:title>
+    </image:image>
   </url>
 </urlset>

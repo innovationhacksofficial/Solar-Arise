@@ -1,3 +1,6 @@
+# Solar Arise — https://solararise.in/
 User-agent: *
 Allow: /
-Sitemap: https://www.solarenergy.in/sitemap.xml
+Disallow: /admin
+
+Sitemap: https://solararise.in/sitemap.xml

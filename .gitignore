@@ -23,12 +23,7 @@ dist-ssr
 *.sln
 *.sw?
 
-# Environment variables and credentials
+# Environment files
 .env
-.env.*
-!.env.example
-*.env
-server/.env
-server/.env.*
-!server/.env.example
-atlas-credentials*.env
+.env.local
+.env.*.local
