@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 
 /**
  * Official WhatsApp Brand Logo
@@ -27,55 +27,43 @@ export function WhatsAppLogo({ className = "w-5 h-5", ...props }) {
 
 /**
  * Official Google Gmail Multi-Color Logo
- * Official Google 4-color palette (Blue, Red, Yellow, Green)
+ * Modern Google 4-color rounded "M" glyph inside a crisp circular badge
  */
 export function GmailLogo({ className = "w-5 h-5", ...props }) {
   return (
     <svg
       viewBox="0 0 24 24"
+      fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       aria-label="Gmail"
       {...props}
     >
-      {/* Background shadow M */}
+      <circle cx="12" cy="12" r="11.6" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="0.6" />
+      {/* Left vertical Blue bar */}
       <path
         fill="#4285F4"
-        d="M2.5 18.5V6.75C2.5 5.78 3.28 5 4.25 5H6V11.5L2.5 8.75V18.5Z"
+        d="M6.35 16.9H8.2V11.8L5.55 9.8V16.1C5.55 16.54 5.91 16.9 6.35 16.9Z"
       />
-      {/* Right Blue/Green flap */}
+      {/* Right vertical Green bar */}
       <path
         fill="#34A853"
-        d="M21.5 18.5V6.75C21.5 5.78 20.72 5 19.75 5H18V11.5L21.5 8.75V18.5Z"
+        d="M15.8 16.9H17.65C18.09 16.9 18.45 16.54 18.45 16.1V9.8L15.8 11.8V16.9Z"
       />
-      {/* Central Red Fold */}
-      <path
-        fill="#EA4335"
-        d="M18 5H6L12 10.5L18 5Z"
-      />
-      {/* Left Red & Yellow Blend */}
+      {/* Top-right Yellow shoulder */}
       <path
         fill="#FBBC04"
-        d="M2.5 6.75C2.5 5.78 3.28 5 4.25 5H6L2.5 8.75V6.75Z"
+        d="M15.8 8.05V11.8L18.45 9.8V8.6C18.45 7.56 17.27 6.96 16.43 7.59L15.8 8.05Z"
       />
-      {/* Right Red & Dark Red Blend */}
-      <path
-        fill="#C5221F"
-        d="M21.5 6.75C21.5 5.78 20.72 5 19.75 5H18L21.5 8.75V6.75Z"
-      />
-      {/* Main Mail Envelope Body */}
-      <path
-        fill="#4285F4"
-        d="M6 11.5V19H4.25C3.28 19 2.5 18.22 2.5 17.25V8.75L6 11.5Z"
-      />
-      <path
-        fill="#34A853"
-        d="M18 11.5V19H19.75C20.72 19 21.5 18.22 21.5 17.25V8.75L18 11.5Z"
-      />
-      {/* Bottom Center White-Cut / Red fold */}
+      {/* Center Red M fold */}
       <path
         fill="#EA4335"
-        d="M6 11.5L12 16L18 11.5V19H6V11.5Z"
+        d="M8.2 11.8V8.05L12 10.9L15.8 8.05V11.8L12 14.65L8.2 11.8Z"
+      />
+      {/* Top-left Dark Red shoulder */}
+      <path
+        fill="#C5221F"
+        d="M5.55 8.6V9.8L8.2 11.8V8.05L7.57 7.59C6.73 6.96 5.55 7.56 5.55 8.6Z"
       />
     </svg>
   );
@@ -83,9 +71,11 @@ export function GmailLogo({ className = "w-5 h-5", ...props }) {
 
 /**
  * Official Phone Call Dialer Logo
- * Vibrant Blue/Cyan circular badge with high-gloss white handset
+ * Smooth vibrant blue circular badge with crisp white handset
  */
 export function PhoneDialerLogo({ className = "w-5 h-5", ...props }) {
+  const gradId = useId();
+
   return (
     <svg
       viewBox="0 0 24 24"
@@ -95,7 +85,13 @@ export function PhoneDialerLogo({ className = "w-5 h-5", ...props }) {
       aria-label="Phone Call"
       {...props}
     >
-      <circle cx="12" cy="12" r="12" fill="#00AAEE" />
+      <defs>
+        <linearGradient id={gradId} x1="4" y1="2" x2="20" y2="22" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#1EC8FF" />
+          <stop offset="100%" stopColor="#0077E6" />
+        </linearGradient>
+      </defs>
+      <circle cx="12" cy="12" r="12" fill={`url(#${gradId})`} />
       <path
         fill="#FFFFFF"
         d="M16.5 13.97C16.14 13.77 15.3 13.35 15.07 13.25C14.84 13.15 14.68 13.1 14.52 13.34C14.36 13.58 13.8 14.26 13.63 14.45C13.46 14.65 13.29 14.67 12.93 14.49C12.57 14.31 11.41 13.93 10.03 12.71C8.96 11.76 8.23 10.59 8.03 10.23C7.83 9.87 8.01 9.68 8.19 9.5C8.35 9.34 8.55 9.08 8.73 8.88C8.91 8.67 8.97 8.52 9.09 8.28C9.21 8.04 9.15 7.83 9.06 7.65C8.97 7.47 8.28 5.77 7.99 5.07C7.71 4.39 7.42 4.48 7.21 4.47H6.55C6.32 4.47 5.95 4.56 5.63 4.9C5.31 5.25 4.41 6.1 4.41 7.82C4.41 9.55 5.67 11.22 5.85 11.45C6.02 11.69 8.33 15.23 11.85 16.75C14.5 17.9 15.37 17.7 16 17.6C16.63 17.5 18.03 16.73 18.32 15.93C18.61 15.13 18.61 14.44 18.52 14.3C18.43 14.16 18.27 14.07 17.91 13.88L16.5 13.97Z"
@@ -106,9 +102,11 @@ export function PhoneDialerLogo({ className = "w-5 h-5", ...props }) {
 
 /**
  * Official Google Maps Pin Logo
- * Multi-color Google pin logo
+ * Authentic 4-color Google Maps pin inside a crisp circular badge
  */
 export function GoogleMapsLogo({ className = "w-5 h-5", ...props }) {
+  const clipId = useId();
+
   return (
     <svg
       viewBox="0 0 24 24"
@@ -118,12 +116,66 @@ export function GoogleMapsLogo({ className = "w-5 h-5", ...props }) {
       aria-label="Google Maps"
       {...props}
     >
-      <circle cx="12" cy="12" r="12" fill="#FFFFFF" />
-      <path
-        fill="#EA4335"
-        d="M12 4C8.69 4 6 6.69 6 10C6 14.25 12 20 12 20S18 14.25 18 10C18 6.69 15.31 4 12 4ZM12 12C10.9 12 10 11.1 10 10C10 8.9 10.9 8 12 8C13.1 8 14 8.9 14 10C14 11.1 13.1 12 12 12Z"
+      <defs>
+        <clipPath id={clipId}>
+          <path d="M16.16 12C15.2 13.7 13.1 16 12 19.2C10.9 16 8.8 13.7 7.84 12A4.8 4.8 0 1 1 16.16 12Z" />
+        </clipPath>
+      </defs>
+      <circle cx="12" cy="12" r="11.6" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="0.6" />
+      <g clipPath={`url(#${clipId})`}>
+        {/* Top-left Red */}
+        <path fill="#EA4335" d="M12 9.6L6 8.8V4H14.3L12 9.6Z" />
+        {/* Top-left Dark Red accent */}
+        <path fill="#C5221F" d="M12 9.6L7.5 6.4L6 8.8L12 9.6Z" />
+        {/* Top-right Blue */}
+        <path fill="#4285F4" d="M12 9.6L14.3 4H18V13.2L12 9.6Z" />
+        {/* Bottom tip Green */}
+        <path fill="#34A853" d="M12 9.6L18 13.2V20H7V15.5L12 9.6Z" />
+        {/* Left side Yellow */}
+        <path fill="#FBBC04" d="M12 9.6L7 15.5H6V8.8L12 9.6Z" />
+      </g>
+      <circle cx="12" cy="9.6" r="1.9" fill="#FFFFFF" />
+    </svg>
+  );
+}
+
+/**
+ * Official Instagram Brand Logo
+ * Official multi-stop Instagram gradient badge with white camera glyph
+ */
+export function InstagramLogo({ className = "w-5 h-5", ...props }) {
+  const gradId = useId();
+
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-label="Instagram"
+      {...props}
+    >
+      <defs>
+        <linearGradient id={gradId} x1="2.5" y1="21.5" x2="21.5" y2="2.5" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FEDA75" />
+          <stop offset="25%" stopColor="#FA7E1E" />
+          <stop offset="52%" stopColor="#D62976" />
+          <stop offset="78%" stopColor="#962FBF" />
+          <stop offset="100%" stopColor="#4F5BD5" />
+        </linearGradient>
+      </defs>
+      <circle cx="12" cy="12" r="12" fill={`url(#${gradId})`} />
+      <rect
+        x="6.25"
+        y="6.25"
+        width="11.5"
+        height="11.5"
+        rx="3.3"
+        stroke="#FFFFFF"
+        strokeWidth="1.65"
       />
-      <circle cx="12" cy="10" r="2.2" fill="#FFFFFF" />
+      <circle cx="12" cy="12" r="2.75" stroke="#FFFFFF" strokeWidth="1.65" />
+      <circle cx="15.55" cy="8.45" r="0.85" fill="#FFFFFF" />
     </svg>
   );
 }

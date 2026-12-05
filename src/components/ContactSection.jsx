@@ -14,8 +14,48 @@ import {
   Landmark,
   ChevronDown,
   ExternalLink,
+  ArrowUpRight,
 } from 'lucide-react';
 import { WhatsAppLogo, PhoneDialerLogo, GmailLogo, GoogleMapsLogo } from './BrandLogos';
+
+const DIRECT_CHANNELS = [
+  {
+    eyebrow: 'WhatsApp',
+    label: 'WhatsApp Chat',
+    href: 'https://wa.me/919600281759?text=Hello%20Solar%20Arise!%20I%20want%20to%20discuss%20a%20solar%20rooftop%20project.',
+    external: true,
+    Logo: WhatsAppLogo,
+    hoverStyle: 'hover:border-[#25D366]/60 hover:bg-[#25D366]/[0.03]',
+    arrowHover: 'group-hover:text-[#25D366]',
+  },
+  {
+    eyebrow: 'Direct Call',
+    label: '+91 96002 81759',
+    href: 'tel:+919600281759',
+    external: false,
+    Logo: PhoneDialerLogo,
+    hoverStyle: 'hover:border-[#00AAEE]/60 hover:bg-[#00AAEE]/[0.03]',
+    arrowHover: 'group-hover:text-[#00AAEE]',
+  },
+  {
+    eyebrow: 'General Inquiries',
+    label: 'contact@solararise.in',
+    href: 'mailto:contact@solararise.in?subject=Direct%20Inquiry%20from%20Website',
+    external: false,
+    Logo: GmailLogo,
+    hoverStyle: 'hover:border-[#0866C6]/50 hover:bg-[#0866C6]/[0.03]',
+    arrowHover: 'group-hover:text-[#0866C6]',
+  },
+  {
+    eyebrow: 'Customer Support',
+    label: 'support@solararise.in',
+    href: 'mailto:support@solararise.in?subject=Support%20Request%20from%20Website',
+    external: false,
+    Logo: GmailLogo,
+    hoverStyle: 'hover:border-[#0866C6]/50 hover:bg-[#0866C6]/[0.03]',
+    arrowHover: 'group-hover:text-[#0866C6]',
+  },
+];
 
 export default function ContactSection() {
   const [formData, setFormData] = useState({
@@ -282,44 +322,34 @@ export default function ContactSection() {
 
             {/* Quick direct contact with Official Logos */}
             <div className="mt-8 pt-6 border-t border-slate-200">
-              <div className="text-xs font-black uppercase tracking-wider text-slate-500 mb-3 text-center sm:text-left">
-                Or Connect Directly with Us:
+              <div className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-slate-400 mb-3.5 text-center sm:text-left">
+                Or Connect Directly with Us
               </div>
-              <div className="flex flex-col gap-2.5">
-                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {DIRECT_CHANNELS.map(({ eyebrow, label, href, external, Logo, hoverStyle, arrowHover }) => (
                   <a
-                    href="https://wa.me/919600281759?text=Hello%20Solar%20Arise!%20I%20want%20to%20discuss%20a%20solar%20rooftop%20project."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#25D366]/10 border border-[#25D366]/40 hover:bg-[#25D366] text-[#071B49] hover:text-white text-xs font-black transition-all shadow-sm group"
+                    key={label}
+                    href={href}
+                    target={external ? '_blank' : undefined}
+                    rel={external ? 'noopener noreferrer' : undefined}
+                    className={`group flex flex-col justify-between gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 shadow-[0_2px_8px_rgba(7,27,73,0.04)] hover:-translate-y-0.5 hover:shadow-md active:scale-[0.99] transition-all duration-200 cursor-pointer ${hoverStyle}`}
                   >
-                    <WhatsAppLogo className="w-4 h-4 shrink-0" />
-                    <span>WhatsApp Chat</span>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
+                        {eyebrow}
+                      </span>
+                      <ArrowUpRight
+                        className={`w-3.5 h-3.5 text-slate-300 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${arrowHover}`}
+                      />
+                    </div>
+                    <div className="flex items-center gap-2 min-w-0">
+                      <Logo className="w-5 h-5 shrink-0 transition-transform duration-200 group-hover:scale-105" />
+                      <span className="text-[12px] xl:text-[13px] font-extrabold text-[#071B49] tracking-tight truncate">
+                        {label}
+                      </span>
+                    </div>
                   </a>
-                  <a
-                    href="tel:+919600281759"
-                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#00AAEE]/10 border border-[#00AAEE]/40 hover:bg-[#00AAEE] text-[#071B49] hover:text-white text-xs font-black transition-all shadow-sm group"
-                  >
-                    <PhoneDialerLogo className="w-4 h-4 shrink-0" />
-                    <span>+91 96002 81759</span>
-                  </a>
-                </div>
-                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
-                  <a
-                    href="mailto:contact@solararise.in?subject=Direct%20Inquiry%20from%20Website"
-                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-300 hover:bg-slate-200 text-[#071B49] text-xs font-black transition-all shadow-sm group"
-                  >
-                    <GmailLogo className="w-4 h-4 shrink-0" />
-                    <span>contact@solararise.in</span>
-                  </a>
-                  <a
-                    href="mailto:support@solararise.in?subject=Support%20Request%20from%20Website"
-                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-300 hover:bg-slate-200 text-[#071B49] text-xs font-black transition-all shadow-sm group"
-                  >
-                    <GmailLogo className="w-4 h-4 shrink-0" />
-                    <span>support@solararise.in</span>
-                  </a>
-                </div>
+                ))}
               </div>
             </div>
 

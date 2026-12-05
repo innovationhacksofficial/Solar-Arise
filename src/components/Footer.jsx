@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   ShieldCheck,
   Phone,
@@ -14,7 +14,13 @@ import {
   Landmark,
 } from 'lucide-react';
 import SolarAriseLogo from './SolarAriseLogo';
-import { WhatsAppLogo, GmailLogo, PhoneDialerLogo, GoogleMapsLogo } from './BrandLogos';
+import {
+  WhatsAppLogo,
+  GmailLogo,
+  PhoneDialerLogo,
+  GoogleMapsLogo,
+  InstagramLogo,
+} from './BrandLogos';
 
 const NAV = [
   { label: 'Home', href: '#home' },
@@ -32,6 +38,27 @@ const NAV = [
 
 export default function Footer({ onOpenQuoteModal, onOpenExpertModal }) {
   const [legalModal, setLegalModal] = useState(null); // 'privacy' | 'terms' | 'guidelines' | null
+  const [clickedIcon, setClickedIcon] = useState(null); // { label, id }
+  const rippleTimerRef = useRef(null);
+  const rippleCounterRef = useRef(0);
+
+  useEffect(() => () => {
+    if (rippleTimerRef.current) {
+      clearTimeout(rippleTimerRef.current);
+    }
+  }, []);
+
+  const triggerIconClick = (label) => {
+    if (rippleTimerRef.current) {
+      clearTimeout(rippleTimerRef.current);
+    }
+    rippleCounterRef.current += 1;
+    setClickedIcon({ label, id: rippleCounterRef.current });
+    rippleTimerRef.current = setTimeout(() => {
+      setClickedIcon(null);
+      rippleTimerRef.current = null;
+    }, 600);
+  };
 
   // Close modal on Escape key
   useEffect(() => {
@@ -162,50 +189,79 @@ export default function Footer({ onOpenQuoteModal, onOpenExpertModal }) {
               across Tamil Nadu since 2014. MNRE &amp; TANGEDCO empanelled EPC contractor.
             </p>
 
-            {/* Quick-dial pills — Official Brand Logos */}
-            <div className="flex flex-wrap gap-3 pt-1">
+            {/* Quick-action icons — Full-bleed Official Brand Logos */}
+            <div className="flex flex-wrap items-center gap-3.5 pt-1">
               {[
                 {
                   label: 'WhatsApp',
                   href: 'https://wa.me/919600281759?text=Hello%20Solar%20Arise!%20I%20am%20interested%20in%20solar%20rooftop%20solutions%20and%20government%20subsidy.',
                   title: 'Chat with Solar Specialist on WhatsApp',
                   Logo: WhatsAppLogo,
-                  style: 'bg-[#25D366]/20 border-[#25D366]/50 hover:bg-[#25D366] text-white',
+                  ringColor: '#25D366',
+                  style: 'hover:shadow-[0_8px_22px_rgba(37,211,102,0.5)]',
                 },
                 {
                   label: 'Call Us',
                   href: 'tel:+919600281759',
                   title: 'Call Director T. Kathirvel (+91 96002 81759)',
                   Logo: PhoneDialerLogo,
-                  style: 'bg-[#00AAEE]/20 border-[#00AAEE]/50 hover:bg-[#00AAEE] text-white',
+                  ringColor: '#00AAEE',
+                  style: 'hover:shadow-[0_8px_22px_rgba(0,170,238,0.5)]',
                 },
                 {
                   label: 'Email',
                   href: 'mailto:contact@solararise.in?subject=Solar%20Inquiry%20from%20Website',
                   title: 'Email contact@solararise.in',
                   Logo: GmailLogo,
-                  style: 'bg-white/10 border-white/25 hover:bg-white/20 text-white',
+                  ringColor: '#EA4335',
+                  style: 'hover:shadow-[0_8px_22px_rgba(234,67,53,0.45)]',
                 },
                 {
                   label: 'Maps',
                   href: 'https://www.google.com/maps/dir/?api=1&destination=81+Dheeran+Towers+SDN+Colony+2nd+Street+Gobichettipalayam+Erode+638476',
                   title: 'Get Turn-by-Turn GPS Directions on Google Maps',
                   Logo: GoogleMapsLogo,
-                  style: 'bg-white/10 border-white/25 hover:bg-white/20 text-white',
+                  ringColor: '#4285F4',
+                  style: 'hover:shadow-[0_8px_22px_rgba(66,133,244,0.45)]',
                 },
-              ].map(({ label, href, title, Logo, style }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target={href.startsWith('http') ? '_blank' : undefined}
-                  rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  title={title}
-                  className={`px-4 py-2.5 rounded-full border text-xs font-bold tracking-wide transition-all duration-200 shadow-sm cursor-pointer inline-flex items-center gap-2 active:scale-95 ${style}`}
-                >
-                  <Logo className="w-4 h-4 shrink-0" />
-                  <span>{label}</span>
-                </a>
-              ))}
+                {
+                  label: 'Instagram',
+                  href: 'https://www.instagram.com/solararise.in/',
+                  title: 'Follow Solar Arise on Instagram (@solararise.in)',
+                  Logo: InstagramLogo,
+                  ringColor: '#E1306C',
+                  style: 'hover:shadow-[0_8px_22px_rgba(225,48,108,0.55)]',
+                },
+              ].map(({ label, href, title, Logo, ringColor, style }) => {
+                const isClicked = clickedIcon?.label === label;
+                return (
+                  <a
+                    key={label}
+                    href={href}
+                    target={href.startsWith('http') ? '_blank' : undefined}
+                    rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    aria-label={title}
+                    onClick={() => triggerIconClick(label)}
+                    className={`group relative flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full shadow-[0_6px_16px_rgba(0,0,0,0.3)] cursor-pointer select-none transition-all duration-200 ease-out hover:-translate-y-0.5 hover:scale-110 active:scale-95 focus:outline-none focus:ring-2 focus:ring-white/50 ${style}`}
+                  >
+                    {/* Subtle click ripple ring */}
+                    {isClicked && (
+                      <span
+                        key={clickedIcon.id}
+                        aria-hidden="true"
+                        className="animate-icon-ripple pointer-events-none absolute inset-0 rounded-full border-2"
+                        style={{ borderColor: ringColor }}
+                      />
+                    )}
+
+                    <Logo
+                      className={`h-full w-full transition-transform duration-200 ease-out ${
+                        isClicked ? 'animate-icon-pop' : ''
+                      }`}
+                    />
+                  </a>
+                );
+              })}
             </div>
 
             {/* Empanelled badge */}
