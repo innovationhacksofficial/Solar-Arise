@@ -16,11 +16,13 @@ import { DEFAULT_PROJECTS } from '../data/defaultProjects';
 ───────────────────────────────────────────── */
 const STORAGE_KEY = 'solar_admin_projects';
 const LOCKOUT_KEY = 'solar_admin_lockout_v2';
-const SESSION_TOKEN_KEY = 'solar_admin_token_v2';
-const SESSION_TS_KEY = 'solar_admin_ts_v2';
 const MAX_ATTEMPTS = 5;
 const LOCKOUT_MS   = 15 * 60 * 1000; // 15 minutes
-const SESSION_TIMEOUT_MS = 30 * 60 * 1000; // 30 minutes
+const INACTIVITY_TIMEOUT_MS = 15 * 60 * 1000; // 15 minutes in-memory idle lock
+const SUPPORTS_TEXT_SECURITY =
+  typeof CSS !== 'undefined' &&
+  typeof CSS.supports === 'function' &&
+  CSS.supports('-webkit-text-security', 'disc');
 
 /* ── Brute-force helpers ── */
 function getLockout() {
@@ -57,40 +59,15 @@ function clearLockout() {
   localStorage.removeItem(LOCKOUT_KEY);
 }
 
-/* ── Session token helpers ── */
-function makeToken() {
-  return `${Math.random().toString(36).slice(2)}_${Date.now()}`;
-}
-function clearLegacyStorage() {
-  sessionStorage.removeItem('solar_admin_token');
-  sessionStorage.removeItem('solar_admin_ts');
-  localStorage.removeItem('solar_admin_lockout');
-}
-function saveSession() {
-  const token = makeToken();
-  sessionStorage.setItem(SESSION_TOKEN_KEY, token);
-  sessionStorage.setItem(SESSION_TS_KEY, Date.now().toString());
-}
-function checkSession() {
-  clearLegacyStorage();
-  const token = sessionStorage.getItem(SESSION_TOKEN_KEY);
-  const ts = parseInt(sessionStorage.getItem(SESSION_TS_KEY) || '0', 10);
-  if (!token || !ts) return false;
-  if (Date.now() - ts > SESSION_TIMEOUT_MS) {
-    clearSession();
-    return false;
-  }
-  return true;
-}
-function touchSession() {
-  if (sessionStorage.getItem(SESSION_TOKEN_KEY)) {
-    sessionStorage.setItem(SESSION_TS_KEY, Date.now().toString());
-  }
-}
-function clearSession() {
-  clearLegacyStorage();
-  sessionStorage.removeItem(SESSION_TOKEN_KEY);
-  sessionStorage.removeItem(SESSION_TS_KEY);
+/* ── Strict per-entry session cleanup (no auto-login persistence) ── */
+function clearStoredAdminSessions() {
+  try {
+    sessionStorage.removeItem('solar_admin_token');
+    sessionStorage.removeItem('solar_admin_ts');
+    sessionStorage.removeItem('solar_admin_token_v2');
+    sessionStorage.removeItem('solar_admin_ts_v2');
+    localStorage.removeItem('solar_admin_lockout');
+  } catch (_) {}
 }
 
 const CATEGORY_OPTIONS = [
@@ -224,37 +201,61 @@ function Toast({ toast }) {
    MAIN ADMIN PANEL
 ───────────────────────────────────────────── */
 export default function AdminPanel({ isOpen, onClose }) {
-  const [authed, setAuthed]               = useState(() => checkSession());
-  const [pwInput, setPwInput]             = useState('');
-  const [pwError, setPwError]             = useState('');
-  const [showPw, setShowPw]               = useState(false);
+  const [authed, setAuthed]                 = useState(false);
+  const [pwInput, setPwInput]               = useState('');
+  const [pwError, setPwError]               = useState('');
+  const [showPw, setShowPw]                 = useState(false);
+  const [inputUnlocked, setInputUnlocked]   = useState(false);
   const [isCheckingAuth, setIsCheckingAuth] = useState(false);
-  const [projects, setProjects]           = useState(() => getAdminProjects());
-  const [editId, setEditId]               = useState(null);
-  const [form, setForm]                   = useState(EMPTY_FORM);
-  const [previewImg, setPreviewImg]       = useState(null);
-  const [isUploading, setIsUploading]     = useState(false);
-  const [isSaving, setIsSaving]           = useState(false);
-  const [toast, setToast]                 = useState(null);
-  const [confirmDelete, setConfirmDelete] = useState(null);
+  const [pwFieldName, setPwFieldName]       = useState(
+    () => `access-key-${Math.random().toString(36).slice(2)}`
+  );
+  const [projects, setProjects]             = useState(() => getAdminProjects());
+  const [editId, setEditId]                 = useState(null);
+  const [form, setForm]                     = useState(EMPTY_FORM);
+  const [previewImg, setPreviewImg]         = useState(null);
+  const [isUploading, setIsUploading]       = useState(false);
+  const [isSaving, setIsSaving]             = useState(false);
+  const [toast, setToast]                   = useState(null);
+  const [confirmDelete, setConfirmDelete]   = useState(null);
   const [confirmRestore, setConfirmRestore] = useState(false);
-  const [tab, setTab]                     = useState('projects'); // 'projects' | 'add'
-  const fileRef                           = useRef(null);
-  const pwFieldNameRef                    = useRef(`admin-pw-${Math.random().toString(36).slice(2)}`);
-  const onCloseRef                        = useRef(onClose);
-  onCloseRef.current                      = onClose;
+  const [tab, setTab]                       = useState('projects'); // 'projects' | 'add'
+  const fileRef                             = useRef(null);
+  const pwInputRef                          = useRef(null);
+  const lastActivityRef                     = useRef(Date.now());
+  const onCloseRef                          = useRef(onClose);
+  onCloseRef.current                        = onClose;
 
   const hasCloudinaryEnv = isCloudinaryConfigured();
 
+  const lockAdmin = () => {
+    clearStoredAdminSessions();
+    setAuthed(false);
+    setPwInput('');
+    setPwError('');
+    setShowPw(false);
+    setInputUnlocked(false);
+    setPwFieldName(`access-key-${Math.random().toString(36).slice(2)}`);
+    if (pwInputRef.current) pwInputRef.current.value = '';
+  };
+
   useEffect(() => {
-    const valid = checkSession();
-    setAuthed(valid);
-    if (!valid) {
-      setPwInput('');
-      setPwError('');
-    }
+    lockAdmin();
     if (isOpen) setProjects(getAdminProjects());
   }, [isOpen]);
+
+  useEffect(() => {
+    const handlePageHide = () => lockAdmin();
+    const handlePageShow = (e) => {
+      if (e.persisted) lockAdmin();
+    };
+    window.addEventListener('pagehide', handlePageHide);
+    window.addEventListener('pageshow', handlePageShow);
+    return () => {
+      window.removeEventListener('pagehide', handlePageHide);
+      window.removeEventListener('pageshow', handlePageShow);
+    };
+  }, []);
 
   useEffect(() => {
     if (authed) setProjects(getAdminProjects());
@@ -266,19 +267,21 @@ export default function AdminPanel({ isOpen, onClose }) {
     return () => { document.body.style.overflow = ''; };
   }, [isOpen]);
 
-  /* ── Session activity touch ── */
+  /* ── In-memory inactivity auto-lock (never persisted across navigation) ── */
   useEffect(() => {
     if (!authed) return;
-    const handleActivity = () => touchSession();
+    lastActivityRef.current = Date.now();
+    const handleActivity = () => {
+      lastActivityRef.current = Date.now();
+    };
     window.addEventListener('pointerdown', handleActivity, { passive: true });
     window.addEventListener('keydown', handleActivity, { passive: true });
     const interval = setInterval(() => {
-      if (!checkSession()) {
-        clearSession();
-        setAuthed(false);
+      if (Date.now() - lastActivityRef.current > INACTIVITY_TIMEOUT_MS) {
+        lockAdmin();
         onCloseRef.current?.();
       }
-    }, 60000); // check every 1 min
+    }, 30000); // check every 30s
     return () => {
       window.removeEventListener('pointerdown', handleActivity);
       window.removeEventListener('keydown', handleActivity);
@@ -293,13 +296,14 @@ export default function AdminPanel({ isOpen, onClose }) {
 
   /* ── Auth ── */
   const handleLogin = async (e) => {
-    e.preventDefault();
+    e?.preventDefault?.();
     if (isCheckingAuth) return;
 
     // Brute-force lockout check
     if (isLockedOut()) {
       setPwError(`Too many attempts. Try again in ${getRemainingLockout()} min.`);
       setPwInput('');
+      if (pwInputRef.current) pwInputRef.current.value = '';
       return;
     }
 
@@ -313,10 +317,14 @@ export default function AdminPanel({ isOpen, onClose }) {
       const correct = await verifyAdminPassword(pwInput);
       if (correct) {
         clearLockout();
-        saveSession();
+        clearStoredAdminSessions();
+        lastActivityRef.current = Date.now();
         setAuthed(true);
         setPwError('');
         setPwInput('');
+        setShowPw(false);
+        setInputUnlocked(false);
+        if (pwInputRef.current) pwInputRef.current.value = '';
       } else {
         const attempts = recordFailedAttempt();
         const remaining = Math.max(0, MAX_ATTEMPTS - attempts);
@@ -326,6 +334,7 @@ export default function AdminPanel({ isOpen, onClose }) {
           setPwError(`Incorrect password. ${remaining} attempt${remaining !== 1 ? 's' : ''} left.`);
         }
         setPwInput('');
+        if (pwInputRef.current) pwInputRef.current.value = '';
       }
     } finally {
       setIsCheckingAuth(false);
@@ -333,15 +342,13 @@ export default function AdminPanel({ isOpen, onClose }) {
   };
 
   const handleLogout = () => {
-    setAuthed(false);
-    clearSession();
-    setPwInput(''); onClose();
+    lockAdmin();
+    onClose();
   };
 
   const handleBackToSite = () => {
-    setAuthed(false);
-    clearSession();
-    setPwInput(''); onClose();
+    lockAdmin();
+    onClose();
     window.location.reload();
   };
 
@@ -541,28 +548,39 @@ export default function AdminPanel({ isOpen, onClose }) {
                 </div>
 
                 <div className="bg-white rounded-3xl border-2 border-slate-200 shadow-2xl p-8">
-                  <form onSubmit={handleLogin} className="space-y-5">
-                    {/* Hidden honeypot fields — trick browser autofill away from real field */}
-                    <input type="text" name="username" style={{ display: 'none' }} readOnly tabIndex={-1} aria-hidden="true" />
-                    <input type="password" name="password" style={{ display: 'none' }} readOnly tabIndex={-1} aria-hidden="true" />
+                  <div className="space-y-5" role="group" aria-label="Admin Access Verification">
                     <div>
-                      <label className="text-[11px] font-black text-[#071B49] uppercase tracking-widest block mb-2">
+                      <label htmlFor="solar-access-key" className="text-[11px] font-black text-[#071B49] uppercase tracking-widest block mb-2">
                         Admin Password
                       </label>
                       <div className="relative">
                         <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-slate-300" style={{ width: '18px', height: '18px' }} />
                         <input
-                          type={showPw ? 'text' : 'password'}
+                          ref={pwInputRef}
+                          type={showPw ? 'text' : (SUPPORTS_TEXT_SECURITY ? 'text' : 'password')}
+                          style={!showPw && SUPPORTS_TEXT_SECURITY ? { WebkitTextSecurity: 'disc' } : undefined}
                           value={pwInput}
                           onChange={(e) => { setPwInput(e.target.value); setPwError(''); }}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter') {
+                              e.preventDefault();
+                              handleLogin();
+                            }
+                          }}
+                          onFocus={() => setInputUnlocked(true)}
+                          onPointerDown={() => setInputUnlocked(true)}
                           placeholder="Enter password..."
-                          autoComplete="new-password"
+                          autoComplete="off"
                           autoCorrect="off"
                           autoCapitalize="off"
                           spellCheck={false}
-                          name={pwFieldNameRef.current}
-                          id="admin-pw-field"
-                          readOnly={false}
+                          data-lpignore="true"
+                          data-1p-ignore="true"
+                          data-bwignore="true"
+                          data-form-type="other"
+                          name={pwFieldName}
+                          id="solar-access-key"
+                          readOnly={!inputUnlocked}
                           className="w-full border-2 border-slate-200 focus:border-[#0866C6] focus:ring-4 focus:ring-[#0866C6]/10 rounded-2xl pl-12 pr-12 py-4 text-[#071B49] font-bold text-base outline-none placeholder:text-slate-300 bg-slate-50 transition-all"
                         />
                         <button
@@ -587,14 +605,15 @@ export default function AdminPanel({ isOpen, onClose }) {
                     )}
 
                     <button
-                      type="submit"
+                      type="button"
+                      onClick={handleLogin}
                       disabled={isCheckingAuth}
                       className="w-full py-4 rounded-2xl bg-gradient-to-r from-[#0866C6] to-[#239B35] text-white font-black text-base shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2"
                     >
                       <Lock className="w-5 h-5" />
                       Access Admin Panel
                     </button>
-                  </form>
+                  </div>
 
                   <div className="mt-6 pt-5 border-t border-slate-100 text-center">
                     <p className="text-slate-400 text-xs font-bold">🔒 Authorized personnel only</p>
