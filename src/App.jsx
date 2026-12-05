@@ -26,7 +26,7 @@ export default function App() {
       document.title = 'Admin Panel | Solar Arise';
       if (robotsMeta) robotsMeta.setAttribute('content', 'noindex, nofollow');
     } else {
-      document.title = 'Solar Arise | Rooftop Solar & PM Surya Ghar in Gobichettipalayam, Erode';
+      document.title = 'Solar Arise';
       if (robotsMeta) {
         robotsMeta.setAttribute(
           'content',
