@@ -26,7 +26,7 @@ export default function App() {
       document.title = 'Admin Panel | Solar Arise';
       if (robotsMeta) robotsMeta.setAttribute('content', 'noindex, nofollow');
     } else {
-      document.title = 'Solar Arise';
+      document.title = 'solararise';
       if (robotsMeta) {
         robotsMeta.setAttribute(
           'content',
