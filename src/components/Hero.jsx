@@ -77,7 +77,7 @@ export default function Hero({ onOpenQuoteModal, onOpenExpertModal }) {
           <source srcSet="/images/home-section.png" type="image/png" />
           <img
             src="/images/home-section.png"
-            alt="Solar Arise luxury modern solar-powered smart home with rooftop photovoltaic panels, electric vehicle charging dock, and mountain sunrise"
+            alt="Solar Arise (Solararise) rooftop solar installation in Gobichettipalayam (Gobi), Erode, Tamil Nadu — modern solar-powered smart home with photovoltaic panels"
             className="w-full h-full object-cover object-[72%_center] sm:object-[68%_center] lg:object-center transform scale-[1.01] transition-transform duration-1000 ease-out"
             loading="eager"
             fetchPriority="high"
@@ -178,7 +178,7 @@ export default function Hero({ onOpenQuoteModal, onOpenExpertModal }) {
                       }}>!</span>
                     </span>
                     <span className="sr-only">
-                      {' '}— Solar Arise Rooftop Solar &amp; PM Surya Ghar EPC in Gobichettipalayam, Erode, Tamil Nadu
+                      {' '}— Solar Arise (Solararise) Rooftop Solar &amp; PM Surya Ghar EPC in Gobichettipalayam (Gobi), Erode, Tamil Nadu
                     </span>
                   </h1>
                 );

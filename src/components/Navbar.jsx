@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MessageCircle, Menu, X, ArrowUpRight, PhoneCall, Lock } from 'lucide-react';
 import SolarAriseLogo from './SolarAriseLogo';
-import { WhatsAppLogo, PhoneDialerLogo } from './BrandLogos';
+import { WhatsAppLogo, PhoneDialerLogo, InstagramLogo } from './BrandLogos';
 
 const NAV_LINKS = [
   { name: 'Home',          href: '#home',          id: 'home' },
@@ -211,6 +211,19 @@ export default function Navbar({ onOpenQuoteModal, onOpenExpertModal, onOpenAdmi
                 <span className="sr-only">WhatsApp</span>
               </a>
 
+              {/* Instagram — hidden on mobile (available in drawer) */}
+              <a
+                href="https://www.instagram.com/solararise.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow Solar Arise on Instagram (@solararise.in)"
+                title="Follow Solar Arise on Instagram (@solararise.in)"
+                className="hidden sm:flex p-1.5 rounded-full bg-white border border-[#E1306C]/35 hover:bg-[#E1306C]/10 shadow-sm hover:shadow-md transition-all duration-300 hover:scale-110 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#E1306C]"
+              >
+                <InstagramLogo className="w-5 h-5 shrink-0" />
+                <span className="sr-only">Instagram</span>
+              </a>
+
               {/* Get Free Quote CTA Button */}
               <button
                 type="button"
@@ -334,6 +347,16 @@ export default function Navbar({ onOpenQuoteModal, onOpenExpertModal, onOpenAdmi
                   >
                     <WhatsAppLogo className="w-5 h-5 shrink-0" />
                     <span>WhatsApp Direct Chat</span>
+                  </a>
+
+                  <a
+                    href="https://www.instagram.com/solararise.in/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-2.5 bg-white border border-[#E1306C]/40 text-[#071B49] hover:bg-[#FFF0F6] text-sm font-bold rounded-xl flex items-center justify-center gap-2 cursor-pointer transition-colors shadow-sm"
+                  >
+                    <InstagramLogo className="w-5 h-5 shrink-0" />
+                    <span>Follow @solararise.in</span>
                   </a>
 
                   {onOpenExpertModal && (

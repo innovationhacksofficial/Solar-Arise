@@ -185,8 +185,9 @@ export default function Footer({ onOpenQuoteModal, onOpenExpertModal }) {
             </div>
 
             <p className="text-[15px] font-medium text-slate-300 leading-[1.8] max-w-sm font-body">
-              Clean solar electricity solutions for homes, commercial businesses, and agriculture
-              across Tamil Nadu since 2014. MNRE &amp; TANGEDCO empanelled EPC contractor.
+              Solar Arise (Solararise) delivers clean solar electricity solutions across
+              Gobichettipalayam (Gobi), Erode, and all of Tamil Nadu since 2014. Official MNRE
+              &amp; TANGEDCO empanelled EPC at solararise.in.
             </p>
 
             {/* Quick-action icons — Full-bleed Official Brand Logos */}
@@ -314,7 +315,7 @@ export default function Footer({ onOpenQuoteModal, onOpenExpertModal }) {
                   title="View Solar Arise office on Google Maps"
                   className="text-slate-300 hover:text-[#70D943] transition-colors group inline-flex items-start gap-1 font-semibold"
                 >
-                  <span>81, Dheeran Towers, SDN Colony 2nd Street, Gobichettipalayam, Erode – 638476</span>
+                  <span>81, Dheeran Towers, SDN Colony 2nd Street, Gobichettipalayam (Gobi), Erode – 638476, Tamil Nadu</span>
                   <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#70D943] shrink-0 mt-0.5" />
                 </a>
               </div>
@@ -375,6 +376,21 @@ export default function Footer({ onOpenQuoteModal, onOpenExpertModal }) {
                     support@solararise.in
                   </a>
                 </div>
+              </div>
+
+              {/* Official Instagram */}
+              <div className="flex items-center gap-3.5">
+                <InstagramLogo className="w-5 h-5 shrink-0" />
+                <a
+                  href="https://www.instagram.com/solararise.in/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Follow Solar Arise on Instagram (@solararise.in)"
+                  className="w-fit font-semibold text-slate-200 hover:text-[#E1306C] hover:underline transition-colors inline-flex items-center gap-1.5"
+                >
+                  <span>@solararise.in</span>
+                  <ExternalLink className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                </a>
               </div>
 
               {/* Director & GST Info */}
@@ -440,10 +456,17 @@ export default function Footer({ onOpenQuoteModal, onOpenExpertModal }) {
 
       {/* ── BOTTOM BAR (Deep Midnight Blue) ── */}
       <div className="border-t border-white/10 bg-[#040E29]">
-        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-8">
+        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-8 space-y-5">
+          {/* Local SEO Tamil Nadu Service Areas Strip */}
+          <p className="text-center text-[12px] text-slate-400/90 leading-relaxed font-medium font-body pb-5 border-b border-white/10">
+            <span className="font-bold text-slate-300">Solar Arise (Solararise) Service Areas:</span>{' '}
+            Gobichettipalayam (Gobi) • Erode • Sathyamangalam • Bhavani • Perundurai • Anthiyur •
+            Coimbatore • Tiruppur • Salem • Namakkal • Karur • Hosur • Chennai &amp; Across Tamil Nadu
+          </p>
+
           <div className="flex flex-col md:flex-row items-center justify-between gap-5 text-[13px] text-slate-400 font-semibold font-body">
             <span className="text-center md:text-left leading-relaxed">
-              © 2026 Solar Arise. All rights reserved. Gobichettipalayam, Erode, Tamil Nadu.
+              © 2026 Solar Arise (Solararise) — solararise.in. All rights reserved. Gobichettipalayam (Gobi), Erode, Tamil Nadu.
             </span>
 
             <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-7 font-bold text-slate-300">

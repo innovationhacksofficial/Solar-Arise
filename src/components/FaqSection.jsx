@@ -12,6 +12,7 @@ import {
   SunMedium,
   ArrowRight,
   Sparkles,
+  MapPin,
 } from 'lucide-react';
 import { WhatsAppLogo } from './BrandLogos';
 
@@ -163,6 +164,30 @@ export default function FaqSection({ onOpenQuoteModal, onOpenExpertModal }) {
         },
       ],
       quickHighlight: 'Free Roof Feasibility • 24-Hour Proposal • WhatsApp +91 96002 81759',
+    },
+    {
+      id: 7,
+      icon: MapPin,
+      color: 'text-[#239B35] bg-[#239B35]/10 border-[#239B35]/20',
+      badge: 'Official TN Office',
+      question: 'Where is Solar Arise (Solararise) located in Gobichettipalayam (Gobi), Tamil Nadu?',
+      intro:
+        'Solar Arise (Solararise) — official website solararise.in and official Instagram @solararise.in — is headquartered in Gobichettipalayam (Gobi), Erode, serving homes, businesses, and farms across Tamil Nadu:',
+      points: [
+        {
+          title: 'Gobichettipalayam (Gobi) Head Office:',
+          desc: '81, Dheeran Towers, SDN Colony 2nd Street, Gobichettipalayam (Gobi), Erode – 638476, Tamil Nadu (Director: T. Kathirvel, GST: 33GFXPK6789A1ZT).',
+        },
+        {
+          title: 'Tamil Nadu Service Coverage:',
+          desc: 'Direct turnkey solar EPC across Gobi, Gobichettipalayam, Erode, Sathyamangalam, Bhavani, Perundurai, Coimbatore, Tiruppur, Salem, Namakkal, Karur, Hosur, and Chennai.',
+        },
+        {
+          title: 'Verified Official Channels:',
+          desc: 'Connect directly at solararise.in, email contact@solararise.in or support@solararise.in, call +91 96002 81759, or follow @solararise.in on Instagram.',
+        },
+      ],
+      quickHighlight: 'Solar Arise (Solararise) • Gobichettipalayam (Gobi) • All of Tamil Nadu',
     },
   ];
 

@@ -16,7 +16,7 @@ import {
   ExternalLink,
   ArrowUpRight,
 } from 'lucide-react';
-import { WhatsAppLogo, PhoneDialerLogo, GmailLogo, GoogleMapsLogo } from './BrandLogos';
+import { WhatsAppLogo, PhoneDialerLogo, GmailLogo, GoogleMapsLogo, InstagramLogo } from './BrandLogos';
 
 const DIRECT_CHANNELS = [
   {
@@ -54,6 +54,16 @@ const DIRECT_CHANNELS = [
     Logo: GmailLogo,
     hoverStyle: 'hover:border-[#0866C6]/50 hover:bg-[#0866C6]/[0.03]',
     arrowHover: 'group-hover:text-[#0866C6]',
+  },
+  {
+    eyebrow: 'Official Instagram',
+    label: '@solararise.in',
+    href: 'https://www.instagram.com/solararise.in/',
+    external: true,
+    fullWidth: true,
+    Logo: InstagramLogo,
+    hoverStyle: 'hover:border-[#E1306C]/60 hover:bg-[#E1306C]/[0.03]',
+    arrowHover: 'group-hover:text-[#E1306C]',
   },
 ];
 
@@ -130,7 +140,7 @@ export default function ContactSection() {
         <div className="relative lg:w-1/2 w-full min-h-[320px] lg:min-h-0 overflow-hidden">
           <img
             src="/images/contact-solar-villa-bg.jpg"
-            alt="Solar villa with rooftop panels"
+            alt="Solar Arise (Solararise) rooftop solar villa installation in Gobichettipalayam, Gobi, Tamil Nadu"
             className="absolute inset-0 w-full h-full object-cover object-center"
           />
           {/* subtle right-side fade so card sits cleanly */}
@@ -326,13 +336,15 @@ export default function ContactSection() {
                 Or Connect Directly with Us
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {DIRECT_CHANNELS.map(({ eyebrow, label, href, external, Logo, hoverStyle, arrowHover }) => (
+                {DIRECT_CHANNELS.map(({ eyebrow, label, href, external, fullWidth, Logo, hoverStyle, arrowHover }) => (
                   <a
                     key={label}
                     href={href}
                     target={external ? '_blank' : undefined}
                     rel={external ? 'noopener noreferrer' : undefined}
-                    className={`group flex flex-col justify-between gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 shadow-[0_2px_8px_rgba(7,27,73,0.04)] hover:-translate-y-0.5 hover:shadow-md active:scale-[0.99] transition-all duration-200 cursor-pointer ${hoverStyle}`}
+                    className={`group flex flex-col justify-between gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 shadow-[0_2px_8px_rgba(7,27,73,0.04)] hover:-translate-y-0.5 hover:shadow-md active:scale-[0.99] transition-all duration-200 cursor-pointer ${
+                      fullWidth ? 'sm:col-span-2' : ''
+                    } ${hoverStyle}`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">

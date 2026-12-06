@@ -26,7 +26,7 @@ export default function App() {
       document.title = 'Admin Panel | Solar Arise';
       if (robotsMeta) robotsMeta.setAttribute('content', 'noindex, nofollow');
     } else {
-      document.title = 'solararise';
+      document.title = 'Solar Arise (Solararise) — Gobichettipalayam, Gobi & Tamil Nadu';
       if (robotsMeta) {
         robotsMeta.setAttribute(
           'content',
